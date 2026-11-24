@@ -1,0 +1,52 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 16px;
+
+  .search {
+    flex: 1 1 240px;
+  }
+  .status {
+    width: 220px;
+  }
+  .dates {
+    width: 260px;
+  }
+  .handler {
+    width: 200px;
+  }
+  .cause {
+    width: 220px;
+  }
+}
+
+.progress-slot {
+  height: 4px;
+}
+
+table {
+  width: 100%;
+  transition: opacity 120ms;
+
+  &.dimmed {
+    opacity: 0.55;
+  }
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.claim-link {
+  color: var(--mat-sys-primary);
+  font-weight: 500;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

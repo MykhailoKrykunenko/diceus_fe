@@ -1,0 +1,81 @@
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  gap: 16px;
+  height: 60px;
+  background: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+  --mat-button-text-label-text-color: var(--mat-sys-on-primary);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+  font: var(--mat-sys-title-large);
+  margin-right: 16px;
+}
+
+.nav a {
+  opacity: 0.85;
+
+  &.active {
+    opacity: 1;
+    background: color-mix(in srgb, var(--mat-sys-on-primary) 14%, transparent);
+  }
+}
+
+.user-button {
+  height: 48px;
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  margin-right: 10px;
+  background: var(--mat-sys-tertiary-container);
+  color: var(--mat-sys-on-tertiary-container);
+  font: var(--mat-sys-title-small);
+}
+
+.user-text {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.user-name {
+  font: var(--mat-sys-label-large);
+}
+
+.user-role {
+  font: var(--mat-sys-label-small);
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.menu-caption {
+  font: var(--mat-sys-label-medium);
+}
+
+.menu-role {
+  margin-left: 12px;
+  color: var(--color-muted);
+  font: var(--mat-sys-label-small);
+  text-transform: uppercase;
+}
+
+.switch-progress {
+  position: sticky;
+  top: 60px;
+  z-index: 10;
+}

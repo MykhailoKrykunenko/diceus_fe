@@ -1,59 +1,63 @@
-# ClaimsWeb
+# Claims Module — web client
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Angular front end for the DICEUS claims module (FNOL intake, claim lifecycle, reserves with authority
+approval, documents, audit log). The API lives in the sibling repository `../diceus` (.NET 9).
 
-## Development server
+## Stack
 
-To start a local development server, run:
+- Angular 22 (standalone components, signals, zoneless), Reactive Forms
+- Angular Material 3 with a custom palette (`src/styles/_theme-colors.scss`, navy primary / amber tertiary)
+- State: services + signals (no NgRx); each screen has a small store (`*.store.ts`)
+- i18n: Transloco; every UI text is in `public/i18n/en.json` (enum labels under `enums.*`)
+- Tests: Vitest via `ng test`
 
-```bash
-ng serve
-```
+Requires Node 22.22.3+ or 24.15+ (Angular 22).
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Run
 
 ```bash
-ng generate --help
+npm install
+# API on http://localhost:5050 (see ../diceus), then:
+npm start            # http://localhost:4200, /api is proxied to :5050 (proxy.conf.json)
+npm test -- --watch=false
+npm run build
 ```
 
-## Building
+Sign-in is mocked: the app asks `POST /api/auth/token` for a JWT for one of the seeded users
+(`alice.handler`, `ben.handler`, `carol.supervisor`, `david.manager`). Switch user/role from the menu in the
+top-right corner; the choice is kept in localStorage.
 
-To build the project run:
+## Structure
 
-```bash
-ng build
+```
+src/app/
+  core/
+    api/            typed API layer: models, ApiClient (errors → ApiError + snackbar), ClaimsApi, ReferenceApi
+    auth/           AuthService (mock JWT, signals), authInterceptor (Bearer, retry once on 401)
+    i18n/           Transloco setup, translated page titles and paginator
+    notifications/  snackbar with levels (success / info / warning / error)
+  shared/
+    domain/         authority thresholds, labels/formatting helpers
+    forms/          party form + fields, policy typeahead
+    ui/             status chip, confirm dialog, label pipe
+  features/         lazy-loaded route sets
+    claims-list/    dashboard: filters, paging, empty states
+    fnol-intake/    3-step FNOL form (policy & loss → parties & risk objects → reserve & review)
+    claim-detail/   header with status transitions; tabs Overview / Parties / Reserves / Documents / Audit Log
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Components never call `HttpClient` directly: they go through the feature store or an API service.
+HTTP errors are reported once, at the service level (`ApiClient`): 422 validation errors are shown inline in
+forms (`notify: 'non-validation'`), everything else as a snackbar.
 
-## Running unit tests
+## Notes on behaviour
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- **Authority thresholds** (spec 6.3): ≤ $10,000 auto, ≤ $100,000 Supervisor, above that Manager. The live
+  indicator in FNOL and in Add Reserve uses `shared/domain/reserve-authority.ts`; the server decides.
+- **Approve / Reject** are shown only to Supervisor and Manager; they are disabled (with the reason) for the
+  submitter's own transaction or an amount above the role's authority. **Retract** is shown to the submitter.
+- **GL posting** runs in Hangfire; the Reserves tab re-reads reserves every 2.5 s (up to 8 times) while a
+  posting is Pending. Failed postings have a retry button.
+- **Closing** shows the CC-01…CC-04 checklist; open reserves need an explicit confirmation and a note.
+- **Documents** open through a fresh one-hour link (`GET /documents` again) in a new tab.
+- FNOL sends an `Idempotency-Key` per intake, so a resend after a network error cannot create a second claim.

@@ -1,0 +1,589 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <h1>{{ 'fnol.title' | transloco }}</h1>
+      <div class="muted">{{ 'fnol.subtitle' | transloco }}</div>
+    </div>
+  </header>
+
+  <mat-stepper linear class="card stepper" animationDuration="150ms" #stepper>
+    <!-- ============================================================ STEP 1: policy & loss -->
+    <mat-step [stepControl]="step1" [label]="'fnol.step1.label' | transloco">
+      @if (stepErrors()[0].length) {
+        <ng-container *ngTemplateOutlet="errorBanner; context: { $implicit: stepErrors()[0] }" />
+      }
+      <form [formGroup]="step1" class="step">
+        <section>
+          <h3>{{ 'fnol.step1.policy' | transloco }}</h3>
+          <div class="row policy-row">
+            <div class="grow">
+              <app-policy-search
+                [disabled]="step1.controls.unknownPolicy.value"
+                (selected)="selectPolicy($event)"
+              />
+            </div>
+            <mat-slide-toggle formControlName="unknownPolicy" class="unknown-toggle">
+              {{ 'fnol.step1.unknownPolicy' | transloco }}
+            </mat-slide-toggle>
+          </div>
+
+          @if (policy(); as p) {
+            <div class="policy-card">
+              <div class="policy-main">
+                <span class="mono policy-number">{{ p.policyNumber }}</span>
+                <span class="policy-client">{{ p.clientName }}</span>
+                <button
+                  mat-icon-button
+                  type="button"
+                  (click)="clearPolicy()"
+                  [matTooltip]="'fnol.step1.clearPolicy' | transloco"
+                >
+                  <mat-icon>close</mat-icon>
+                </button>
+              </div>
+              <div class="policy-meta">
+                <span
+                  >{{ 'fnol.step1.effective' | transloco }}:
+                  {{ p.effectiveDate | date: 'mediumDate' }} →
+                  {{ p.expirationDate | date: 'mediumDate' }}</span
+                >
+                <span
+                  class="pill"
+                  [class.success]="p.status === 'Active'"
+                  [class.warning]="p.status !== 'Active'"
+                  >{{ p.status | label: 'PolicyStatus' }}</span
+                >
+                @if (coverage() === 'in') {
+                  <span class="pill success"
+                    ><mat-icon inline>verified</mat-icon
+                    >{{ 'fnol.step1.coverageIn' | transloco }}</span
+                  >
+                } @else if (coverage() === 'out') {
+                  <span class="pill warning"
+                    ><mat-icon inline>warning</mat-icon
+                    >{{ 'fnol.step1.coverageOut' | transloco }}</span
+                  >
+                }
+              </div>
+              @if (p.coverageTypes.length) {
+                <div class="policy-meta">
+                  <span class="muted">{{ 'fnol.step1.coverageTypes' | transloco }}:</span>
+                  @for (c of p.coverageTypes; track c) {
+                    <span class="pill">{{ c }}</span>
+                  }
+                </div>
+              }
+            </div>
+          } @else if (step1.controls.unknownPolicy.value) {
+            <div class="banner warning">
+              <mat-icon>help</mat-icon>
+              <span>{{ 'fnol.warnings.noPolicy' | transloco }}</span>
+            </div>
+          } @else if (step1.hasError('policyRequired') && step1.touched) {
+            <div class="banner error">
+              <mat-icon>error</mat-icon>
+              <span>{{ 'fnol.step1.policyRequired' | transloco }}</span>
+            </div>
+          }
+        </section>
+
+        <section>
+          <h3>{{ 'fnol.step1.loss' | transloco }}</h3>
+          <div class="row">
+            <mat-form-field class="date-field">
+              <mat-label>{{ 'fnol.step1.lossDate' | transloco }}</mat-label>
+              <input
+                matInput
+                [matDatepicker]="datePicker"
+                [max]="now"
+                formControlName="lossDate"
+                required
+              />
+              <mat-datepicker-toggle matIconSuffix [for]="datePicker" />
+              <mat-datepicker #datePicker />
+              @if (step1.controls.lossDate.hasError('required')) {
+                <mat-error>{{ 'fnol.step1.lossDateRequired' | transloco }}</mat-error>
+              } @else if (step1.controls.lossDate.hasError('future')) {
+                <mat-error>{{ 'fnol.step1.lossDateFuture' | transloco }}</mat-error>
+              } @else if (serverError('lossDate')) {
+                <mat-error>{{ serverError('lossDate') }}</mat-error>
+              }
+            </mat-form-field>
+            <mat-form-field class="time-field">
+              <mat-label>{{ 'fnol.step1.lossTime' | transloco }}</mat-label>
+              <input matInput [matTimepicker]="timePicker" formControlName="lossTime" />
+              <mat-timepicker-toggle matIconSuffix [for]="timePicker" />
+              <mat-timepicker #timePicker interval="15min" />
+              @if (step1.hasError('lossFuture') && !step1.controls.lossDate.hasError('future')) {
+                <mat-hint class="error-hint">{{
+                  'fnol.step1.lossDateFuture' | transloco
+                }}</mat-hint>
+              }
+            </mat-form-field>
+
+            <mat-form-field class="grow">
+              <mat-label>{{ 'fnol.step1.causeOfLoss' | transloco }}</mat-label>
+              <input
+                matInput
+                formControlName="causeOfLoss"
+                [matAutocomplete]="causeAuto"
+                required
+              />
+              <mat-icon matSuffix>arrow_drop_down</mat-icon>
+              <mat-autocomplete
+                #causeAuto="matAutocomplete"
+                [displayWith]="displayCause"
+                autoActiveFirstOption
+              >
+                @for (c of filteredCauses(); track c.code) {
+                  <mat-option [value]="c">
+                    <span>{{ c.name }}</span>
+                    <span class="muted cause-meta"
+                      >{{ c.code }} · {{ c.perilCategory | label: 'PerilCategory' }}</span
+                    >
+                  </mat-option>
+                }
+              </mat-autocomplete>
+              @if (step1.controls.causeOfLoss.hasError('required')) {
+                <mat-error>{{ 'fnol.step1.causeRequired' | transloco }}</mat-error>
+              } @else if (step1.controls.causeOfLoss.hasError('notAnOption')) {
+                <mat-error>{{ 'fnol.step1.causeNotOption' | transloco }}</mat-error>
+              } @else if (serverError('causeOfLoss')) {
+                <mat-error>{{ serverError('causeOfLoss') }}</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field class="severity-field">
+              <mat-label>{{ 'fnol.step1.severity' | transloco }}</mat-label>
+              <mat-select formControlName="severity">
+                @for (s of severities; track s) {
+                  <mat-option [value]="s">{{ s | label: 'ClaimSeverity' }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <mat-form-field class="full-width">
+            <mat-label>{{ 'fnol.step1.description' | transloco }}</mat-label>
+            <textarea matInput rows="4" formControlName="lossDescription" required></textarea>
+            <mat-hint align="end" [class.counter-ok]="descriptionLength() >= minDescription">
+              {{
+                'fnol.step1.descriptionCounter'
+                  | transloco: { count: descriptionLength(), min: minDescription }
+              }}
+            </mat-hint>
+            @if (
+              step1.controls.lossDescription.hasError('required') ||
+              step1.controls.lossDescription.hasError('minlength')
+            ) {
+              <mat-error>{{
+                'fnol.step1.descriptionMin' | transloco: { min: minDescription }
+              }}</mat-error>
+            } @else if (serverError('lossDescription')) {
+              <mat-error>{{ serverError('lossDescription') }}</mat-error>
+            }
+          </mat-form-field>
+
+          <div class="row">
+            <mat-form-field class="grow">
+              <mat-label>{{ 'fnol.step1.location' | transloco }}</mat-label>
+              <mat-icon matPrefix>place</mat-icon>
+              <input matInput formControlName="lossLocation" />
+            </mat-form-field>
+            <mat-form-field class="amount-field">
+              <mat-label>{{ 'fnol.step1.estimatedAmount' | transloco }}</mat-label>
+              <span matTextPrefix>$&nbsp;</span>
+              <input
+                matInput
+                type="number"
+                min="0"
+                step="0.01"
+                formControlName="estimatedLossAmount"
+              />
+              @if (step1.controls.estimatedLossAmount.hasError('min')) {
+                <mat-error>{{ 'fnol.step1.amountMin' | transloco }}</mat-error>
+              }
+            </mat-form-field>
+            <mat-form-field class="police-field">
+              <mat-label>{{ 'fnol.step1.policeReport' | transloco }}</mat-label>
+              <input matInput formControlName="policeReportNumber" />
+            </mat-form-field>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button mat-flat-button matStepperNext type="button" (click)="step1.markAllAsTouched()">
+            {{ 'common.next' | transloco }}
+            <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+          </button>
+        </div>
+      </form>
+    </mat-step>
+
+    <!-- ============================================================ STEP 2: parties & risk objects -->
+    <mat-step [stepControl]="step2" [label]="'fnol.step2.label' | transloco">
+      @if (stepErrors()[1].length) {
+        <ng-container *ngTemplateOutlet="errorBanner; context: { $implicit: stepErrors()[1] }" />
+      }
+      <div class="step">
+        <section>
+          <div class="section-head">
+            <h3>{{ 'fnol.step2.parties' | transloco }}</h3>
+            <button
+              mat-stroked-button
+              type="button"
+              (click)="openPartyDraft()"
+              [disabled]="partyDraftOpen()"
+            >
+              <mat-icon>person_add</mat-icon>
+              {{ 'fnol.step2.addParty' | transloco }}
+            </button>
+          </div>
+
+          @if (!hasClaimant()) {
+            <div class="banner warning">
+              <mat-icon>warning</mat-icon>
+              <span>{{ 'fnol.step2.claimantRequired' | transloco }}</span>
+            </div>
+          }
+
+          @if (partyDraftOpen()) {
+            <div class="draft-row">
+              <app-party-fields [form]="partyDraft()" [submitted]="partyDraftSubmitted()" />
+              <div class="draft-actions">
+                <button mat-button type="button" (click)="partyDraftOpen.set(false)">
+                  {{ 'common.cancel' | transloco }}
+                </button>
+                <button mat-flat-button type="button" (click)="addParty()">
+                  {{ 'fnol.step2.addThisParty' | transloco }}
+                </button>
+              </div>
+            </div>
+          }
+
+          <div class="item-cards">
+            @for (p of parties(); track $index) {
+              <div class="item-card">
+                <mat-icon class="item-icon">{{
+                  p.partyType === 'Company' ? 'business' : 'person'
+                }}</mat-icon>
+                <div class="item-body">
+                  <div class="item-title">
+                    {{ partyName(p) }}
+                    <span class="pill" [class.info]="p.partyRole === 'Claimant'">{{
+                      p.partyRole | label: 'PartyRole'
+                    }}</span>
+                  </div>
+                  <div class="muted">
+                    {{ contacts(p.email, p.phone) || ('fnol.step2.noContacts' | transloco) }}
+                  </div>
+                </div>
+                <button
+                  mat-icon-button
+                  type="button"
+                  (click)="removeParty($index)"
+                  [matTooltip]="'common.remove' | transloco"
+                >
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            }
+          </div>
+        </section>
+
+        <section>
+          <div class="section-head">
+            <h3>{{ 'fnol.step2.riskObjects' | transloco }}</h3>
+            <button
+              mat-stroked-button
+              type="button"
+              (click)="openRiskDraft()"
+              [disabled]="riskDraftOpen()"
+            >
+              <mat-icon>add_box</mat-icon>
+              {{ 'fnol.step2.addRiskObject' | transloco }}
+            </button>
+          </div>
+
+          @if (riskObjects().length === 0) {
+            <div class="banner info">
+              <mat-icon>lightbulb</mat-icon>
+              <span>{{ 'fnol.step2.riskAdvice' | transloco }}</span>
+            </div>
+          }
+
+          @if (riskDraftOpen()) {
+            @let r = riskDraft();
+            <div class="draft-row" [formGroup]="r">
+              <div class="row">
+                <mat-form-field class="asset-type">
+                  <mat-label>{{ 'fnol.step2.assetType' | transloco }}</mat-label>
+                  <mat-select formControlName="assetType">
+                    @for (a of assetTypes; track a) {
+                      <mat-option [value]="a">{{ a | label: 'AssetType' }}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+                <mat-form-field class="grow">
+                  <mat-label>{{ 'fnol.step2.assetDescription' | transloco }}</mat-label>
+                  <input matInput formControlName="assetDescription" required />
+                  @if (r.controls.assetDescription.hasError('required')) {
+                    <mat-error>{{ 'fnol.step2.assetDescriptionRequired' | transloco }}</mat-error>
+                  }
+                </mat-form-field>
+                <mat-form-field class="asset-ref">
+                  <mat-label>{{ 'fnol.step2.assetReference' | transloco }}</mat-label>
+                  <input matInput formControlName="assetReference" />
+                  <mat-hint>{{ 'fnol.step2.assetReferenceHint' | transloco }}</mat-hint>
+                </mat-form-field>
+              </div>
+              <mat-form-field class="full-width">
+                <mat-label>{{ 'fnol.step2.damageDescription' | transloco }}</mat-label>
+                <textarea matInput rows="2" formControlName="damageDescription"></textarea>
+              </mat-form-field>
+              <div class="draft-actions">
+                <button mat-button type="button" (click)="riskDraftOpen.set(false)">
+                  {{ 'common.cancel' | transloco }}
+                </button>
+                <button mat-flat-button type="button" (click)="addRiskObject()">
+                  {{ 'fnol.step2.addThisObject' | transloco }}
+                </button>
+              </div>
+            </div>
+          }
+
+          <div class="item-cards">
+            @for (o of riskObjects(); track $index) {
+              <div class="item-card">
+                <mat-icon class="item-icon">inventory_2</mat-icon>
+                <div class="item-body">
+                  <div class="item-title">
+                    {{ o.assetDescription }}
+                    <span class="pill">{{ o.assetType | label: 'AssetType' }}</span>
+                    @if (o.isPrimary) {
+                      <span class="pill info">{{ 'fnol.step2.primary' | transloco }}</span>
+                    }
+                  </div>
+                  <div class="muted">{{ contacts(o.assetReference, o.damageDescription) }}</div>
+                </div>
+                <button
+                  mat-icon-button
+                  type="button"
+                  (click)="removeRiskObject($index)"
+                  [matTooltip]="'common.remove' | transloco"
+                >
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            }
+          </div>
+        </section>
+
+        <div class="actions">
+          <button mat-button matStepperPrevious type="button">
+            {{ 'common.back' | transloco }}
+          </button>
+          <button mat-flat-button matStepperNext type="button">
+            {{ 'common.next' | transloco }}
+            <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+          </button>
+        </div>
+      </div>
+    </mat-step>
+
+    <!-- ============================================================ STEP 3: reserve & review -->
+    <mat-step [label]="'fnol.step3.label' | transloco">
+      @if (stepErrors()[2].length) {
+        <ng-container *ngTemplateOutlet="errorBanner; context: { $implicit: stepErrors()[2] }" />
+      }
+      <div class="step">
+        <section [formGroup]="step3">
+          <h3>{{ 'fnol.step3.reserve' | transloco }}</h3>
+          <mat-slide-toggle formControlName="include">
+            {{ 'fnol.step3.includeReserve' | transloco }}
+          </mat-slide-toggle>
+          @if (step1.controls.unknownPolicy.value) {
+            <div class="muted hint">{{ 'fnol.step3.reserveNeedsPolicy' | transloco }}</div>
+          }
+
+          @if (step3.controls.include.value) {
+            <div class="row reserve-row">
+              <mat-form-field class="component-field">
+                <mat-label>{{ 'fnol.step3.component' | transloco }}</mat-label>
+                <mat-select formControlName="component">
+                  @for (c of reserveComponents; track c) {
+                    <mat-option [value]="c">{{ c | label: 'ReserveComponent' }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+              <mat-form-field class="amount-field">
+                <mat-label>{{ 'fnol.step3.amount' | transloco }}</mat-label>
+                <span matTextPrefix>$&nbsp;</span>
+                <input matInput type="number" step="0.01" formControlName="amount" />
+                @if (negativeAllowed()) {
+                  <mat-hint>{{ 'fnol.step3.negativeAllowed' | transloco }}</mat-hint>
+                }
+              </mat-form-field>
+              <mat-form-field class="grow">
+                <mat-label>{{ 'fnol.step3.reason' | transloco }}</mat-label>
+                <input matInput formControlName="changeReason" />
+              </mat-form-field>
+            </div>
+            @if (threshold(); as t) {
+              <div
+                class="banner"
+                [class.success]="t.tone === 'success'"
+                [class.warning]="t.tone === 'warning'"
+              >
+                <span>{{ t.labelKey | transloco }}</span>
+              </div>
+            }
+            @if (step3.hasError('amountNotPositive') && step3.controls.amount.dirty) {
+              <div class="banner error">
+                <mat-icon>error</mat-icon>
+                <span>{{ 'fnol.step3.amountPositive' | transloco }}</span>
+              </div>
+            }
+          }
+        </section>
+
+        <section>
+          <h3>{{ 'fnol.step3.summary' | transloco }}</h3>
+          <table class="summary">
+            <tbody>
+              <tr>
+                <th>{{ 'fnol.summary.policy' | transloco }}</th>
+                <td>
+                  @if (policy(); as p) {
+                    <span class="mono">{{ p.policyNumber }}</span> — {{ p.clientName }}
+                  } @else {
+                    <span class="pill warning">{{ 'fnol.summary.unknownPolicy' | transloco }}</span>
+                  }
+                </td>
+              </tr>
+              <tr>
+                <th>{{ 'fnol.summary.lossDate' | transloco }}</th>
+                <td>
+                  {{
+                    lossDateTime() | date: (step1.controls.lossTime.value ? 'medium' : 'mediumDate')
+                  }}
+                </td>
+              </tr>
+              <tr>
+                <th>{{ 'fnol.summary.cause' | transloco }}</th>
+                <td>{{ cause()?.name ?? ('common.none' | transloco) }}</td>
+              </tr>
+              <tr>
+                <th>{{ 'fnol.summary.severity' | transloco }}</th>
+                <td>{{ step1.controls.severity.value | label: 'ClaimSeverity' }}</td>
+              </tr>
+              <tr>
+                <th>{{ 'fnol.summary.description' | transloco }}</th>
+                <td class="pre">{{ step1.controls.lossDescription.value }}</td>
+              </tr>
+              <tr>
+                <th>{{ 'fnol.summary.location' | transloco }}</th>
+                <td>{{ step1.controls.lossLocation.value || ('common.none' | transloco) }}</td>
+              </tr>
+              <tr>
+                <th>{{ 'fnol.summary.estimatedAmount' | transloco }}</th>
+                <td>
+                  @if (step1.controls.estimatedLossAmount.value !== null) {
+                    {{ step1.controls.estimatedLossAmount.value | currency: 'USD' }}
+                  } @else {
+                    {{ 'common.none' | transloco }}
+                  }
+                </td>
+              </tr>
+              <tr>
+                <th>{{ 'fnol.summary.parties' | transloco }}</th>
+                <td>
+                  @for (p of parties(); track $index) {
+                    <div>
+                      {{ partyName(p) }}
+                      <span class="muted">({{ p.partyRole | label: 'PartyRole' }})</span>
+                    </div>
+                  } @empty {
+                    {{ 'common.none' | transloco }}
+                  }
+                </td>
+              </tr>
+              <tr>
+                <th>{{ 'fnol.summary.riskObjects' | transloco }}</th>
+                <td>
+                  @for (o of riskObjects(); track $index) {
+                    <div>
+                      {{ o.assetDescription }}
+                      <span class="muted">({{ o.assetType | label: 'AssetType' }})</span>
+                    </div>
+                  } @empty {
+                    {{ 'common.none' | transloco }}
+                  }
+                </td>
+              </tr>
+              <tr>
+                <th>{{ 'fnol.summary.initialReserve' | transloco }}</th>
+                <td>
+                  @if (step3.controls.include.value && step3.controls.amount.value !== null) {
+                    {{ step3.controls.component.value | label: 'ReserveComponent' }}:
+                    {{ step3.controls.amount.value | currency: 'USD' }}
+                  } @else {
+                    {{ 'common.none' | transloco }}
+                  }
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          @if (warnings().length) {
+            <div class="banner warning">
+              <mat-icon>warning</mat-icon>
+              <div>
+                <strong>{{ 'fnol.step3.warningsTitle' | transloco }}</strong>
+                <ul>
+                  @for (w of warnings(); track w) {
+                    <li>{{ w }}</li>
+                  }
+                </ul>
+              </div>
+            </div>
+          }
+        </section>
+
+        <div class="actions">
+          <button mat-button matStepperPrevious type="button" [disabled]="submitting()">
+            {{ 'common.back' | transloco }}
+          </button>
+          <button
+            mat-flat-button
+            type="button"
+            [disabled]="!canCreate()"
+            (click)="create()"
+            [matTooltip]="canCreate() ? '' : ('fnol.step3.createDisabled' | transloco)"
+          >
+            @if (submitting()) {
+              <mat-progress-spinner mode="indeterminate" diameter="18" class="button-spinner" />
+            } @else {
+              <mat-icon>check</mat-icon>
+            }
+            {{ 'fnol.step3.create' | transloco }}
+          </button>
+        </div>
+      </div>
+    </mat-step>
+  </mat-stepper>
+</div>
+
+<ng-template #errorBanner let-messages>
+  <div class="banner error step-errors" role="alert">
+    <mat-icon>error</mat-icon>
+    <div>
+      <strong>{{ 'fnol.serverErrors' | transloco }}</strong>
+      <ul>
+        @for (m of messages; track m) {
+          <li>{{ m }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</ng-template>

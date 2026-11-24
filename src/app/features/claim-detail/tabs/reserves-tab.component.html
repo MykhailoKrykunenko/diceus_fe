@@ -1,0 +1,246 @@
+@let reserves = store.reserves();
+<div class="tab">
+  <div class="toolbar">
+    <div class="totals">
+      <h3>{{ 'detail.reserves.title' | transloco }}</h3>
+      @if (reserves) {
+        <span class="muted">
+          {{ 'detail.reserves.totalApproved' | transloco }}:
+          <strong>{{ reserves.totalApproved | currency: 'USD' }}</strong>
+          @if (reserves.totalPending) {
+            ·
+            <span class="amount-pending"
+              >{{ 'detail.reserves.totalPending' | transloco }}:
+              {{ reserves.totalPending | currency: 'USD' }}</span
+            >
+          }
+        </span>
+        @if (reserves.reserveLimitOverride) {
+          <span class="pill info">{{ 'detail.reserves.overrideActive' | transloco }}</span>
+        }
+      }
+    </div>
+    <div class="toolbar-actions">
+      @if (auth.isManager() && reserves && !reserves.reserveLimitOverride && !locked()) {
+        <button
+          mat-stroked-button
+          (click)="setOverride()"
+          [disabled]="store.busy()"
+          [matTooltip]="'detail.reserves.overrideHint' | transloco"
+        >
+          <mat-icon>verified_user</mat-icon>{{ 'detail.reserves.override' | transloco }}
+        </button>
+      }
+      <span
+        [matTooltip]="
+          noPolicy()
+            ? ('detail.reserves.needsPolicy' | transloco)
+            : locked()
+              ? ('detail.reserves.locked' | transloco)
+              : ''
+        "
+      >
+        <button
+          mat-flat-button
+          (click)="addReserve()"
+          [disabled]="noPolicy() || locked() || store.busy()"
+        >
+          <mat-icon>add</mat-icon>{{ 'detail.reserves.add' | transloco }}
+        </button>
+      </span>
+    </div>
+  </div>
+
+  <div class="cards">
+    @for (c of cards(); track c.component) {
+      <div class="reserve-card" [class.has-pending]="c.pendingAmount !== 0">
+        <div class="card-label">{{ c.component | label: 'ReserveComponent' }}</div>
+        <div class="card-amount" [class.amount-negative]="c.currentAmount < 0">
+          {{ c.currentAmount | currency: 'USD' }}
+        </div>
+        <div class="card-pending">
+          @if (c.pendingAmount !== 0) {
+            <mat-icon inline>hourglass_top</mat-icon>
+            {{
+              'detail.reserves.pending' | transloco: { amount: (c.pendingAmount | currency: 'USD') }
+            }}
+          } @else {
+            <span class="muted">{{ 'detail.reserves.noPending' | transloco }}</span>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="table-wrap">
+    <div class="progress-slot">
+      @if (store.reservesLoading()) {
+        <mat-progress-bar mode="indeterminate" />
+      }
+    </div>
+    <table mat-table [dataSource]="transactions()">
+      <ng-container matColumnDef="date">
+        <th mat-header-cell *matHeaderCellDef>{{ 'detail.reserves.columns.date' | transloco }}</th>
+        <td mat-cell *matCellDef="let t">{{ t.createdAt | date: 'short' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="type">
+        <th mat-header-cell *matHeaderCellDef>{{ 'detail.reserves.columns.type' | transloco }}</th>
+        <td mat-cell *matCellDef="let t">
+          {{ t.transactionType | label: 'ReserveTransactionType' }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="component">
+        <th mat-header-cell *matHeaderCellDef>
+          {{ 'detail.reserves.columns.component' | transloco }}
+        </th>
+        <td mat-cell *matCellDef="let t">{{ t.component | label: 'ReserveComponent' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="amount">
+        <th mat-header-cell *matHeaderCellDef class="num">
+          {{ 'detail.reserves.columns.amount' | transloco }}
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let t"
+          class="num"
+          [class.amount-positive]="t.amount > 0"
+          [class.amount-negative]="t.amount < 0"
+        >
+          {{ t.amount > 0 ? '+' : '' }}{{ t.amount | currency: 'USD' }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>
+          {{ 'detail.reserves.columns.status' | transloco }}
+        </th>
+        <td mat-cell *matCellDef="let t">
+          <span
+            class="pill"
+            [class.success]="t.approvalStatus === 'Approved' || t.approvalStatus === 'AutoApproved'"
+            [class.warning]="t.approvalStatus === 'PendingApproval'"
+            [class.danger]="t.approvalStatus === 'Rejected'"
+            [matTooltip]="
+              t.rejectionReason ??
+              (t.approvalStatus === 'PendingApproval' && t.requiredApprovalRole
+                ? ('detail.reserves.awaiting'
+                  | transloco: { role: (t.requiredApprovalRole | label: 'UserRole') })
+                : '')
+            "
+          >
+            {{ t.approvalStatus | label: 'ReserveApprovalStatus' }}
+          </span>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="submittedBy">
+        <th mat-header-cell *matHeaderCellDef>
+          {{ 'detail.reserves.columns.submittedBy' | transloco }}
+        </th>
+        <td mat-cell *matCellDef="let t">
+          <div>{{ t.submittedByName ?? ('common.none' | transloco) }}</div>
+          <div class="muted small" [matTooltip]="t.changeReason">{{ t.changeReason }}</div>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="approvedBy">
+        <th mat-header-cell *matHeaderCellDef>
+          {{ 'detail.reserves.columns.approvedBy' | transloco }}
+        </th>
+        <td mat-cell *matCellDef="let t">
+          @if (t.approvedByName) {
+            {{ t.approvedByName }}
+          } @else if (t.rejectedByName) {
+            <span class="amount-negative">{{
+              'detail.reserves.rejectedBy' | transloco: { name: t.rejectedByName }
+            }}</span>
+          } @else if (t.approvalStatus === 'AutoApproved') {
+            <span class="muted">{{ 'detail.reserves.auto' | transloco }}</span>
+          } @else {
+            {{ 'common.none' | transloco }}
+          }
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="posting">
+        <th mat-header-cell *matHeaderCellDef>
+          {{ 'detail.reserves.columns.posting' | transloco }}
+        </th>
+        <td mat-cell *matCellDef="let t">
+          @if (t.postingStatus === 'NotQueued' || t.postingStatus === 'Cancelled') {
+            <span class="muted">{{ 'common.none' | transloco }}</span>
+          } @else {
+            <span
+              class="pill"
+              [class.success]="t.postingStatus === 'Posted'"
+              [class.warning]="t.postingStatus === 'Pending'"
+              [class.danger]="t.postingStatus === 'Failed'"
+              [matTooltip]="t.idempotencyKey"
+            >
+              {{ t.postingStatus | label: 'GlPostingStatus' }}
+            </span>
+          }
+          @if (t.postingStatus === 'Failed') {
+            <button
+              mat-icon-button
+              (click)="retryPosting(t)"
+              [disabled]="store.busy()"
+              [matTooltip]="'detail.reserves.retryPosting' | transloco"
+            >
+              <mat-icon>replay</mat-icon>
+            </button>
+          }
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let t" class="row-actions">
+          @if (t.approvalStatus === 'PendingApproval') {
+            @if (auth.isSupervisorOrAbove()) {
+              @let blocker = approvalBlocker(t);
+              <span [matTooltip]="blocker ?? ''">
+                <button
+                  mat-flat-button
+                  class="approve"
+                  (click)="approve(t)"
+                  [disabled]="!!blocker || store.busy()"
+                >
+                  {{ 'detail.reserves.approve' | transloco }}
+                </button>
+              </span>
+              <span [matTooltip]="blocker ?? ''">
+                <button
+                  mat-stroked-button
+                  class="reject"
+                  (click)="reject(t)"
+                  [disabled]="!!blocker || store.busy()"
+                >
+                  {{ 'detail.reserves.reject' | transloco }}
+                </button>
+              </span>
+            }
+            @if (isOwn(t)) {
+              <button mat-button (click)="retract(t)" [disabled]="store.busy()">
+                {{ 'detail.reserves.retract' | transloco }}
+              </button>
+            }
+          }
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="columns"></tr>
+      <tr
+        mat-row
+        *matRowDef="let row; columns: columns"
+        [class.pending-row]="row.approvalStatus === 'PendingApproval'"
+      ></tr>
+    </table>
+    @if (!store.reservesLoading() && transactions().length === 0) {
+      <div class="empty-state">
+        <mat-icon>account_balance_wallet</mat-icon>
+        <h3>{{ 'detail.reserves.empty' | transloco }}</h3>
+        <p>
+          {{
+            (noPolicy() ? 'detail.reserves.needsPolicy' : 'detail.reserves.emptyText') | transloco
+          }}
+        </p>
+      </div>
+    }
+  </div>
+</div>

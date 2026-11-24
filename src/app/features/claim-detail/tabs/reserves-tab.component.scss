@@ -1,0 +1,108 @@
+.tab {
+  padding: 20px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.totals {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+
+  h3 {
+    margin: 0;
+    font: var(--mat-sys-title-medium);
+  }
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.reserve-card {
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: var(--mat-sys-surface-container-low);
+
+  &.has-pending {
+    border-color: var(--color-warning);
+    background: var(--color-warning-bg);
+  }
+}
+
+.card-label {
+  font: var(--mat-sys-label-large);
+  color: var(--color-muted);
+}
+
+.card-amount {
+  font: var(--mat-sys-headline-small);
+  font-variant-numeric: tabular-nums;
+  margin: 4px 0;
+}
+
+.card-pending {
+  font: var(--mat-sys-body-small);
+  color: var(--color-warning);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress-slot {
+  height: 4px;
+}
+
+table {
+  width: 100%;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.small {
+  font: var(--mat-sys-body-small);
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-actions {
+  white-space: nowrap;
+  text-align: right;
+
+  button {
+    margin-left: 4px;
+  }
+}
+
+.approve {
+  --mat-button-filled-container-color: var(--color-success);
+}
+
+.reject {
+  --mat-button-outlined-label-text-color: var(--color-danger);
+}
+
+tr.pending-row {
+  background: color-mix(in srgb, var(--color-warning-bg) 60%, transparent);
+}

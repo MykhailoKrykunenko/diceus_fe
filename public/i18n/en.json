@@ -1,0 +1,514 @@
+{
+  "app": {
+    "brand": "Claims",
+    "nav": {
+      "dashboard": "Dashboard",
+      "newClaim": "Log New Claim"
+    },
+    "user": {
+      "switchTooltip": "Switch mock user / role",
+      "signIn": "Sign in",
+      "menuCaption": "Switch role (mock sign-in)",
+      "signedInAs": "Signed in as {{name}} ({{role}}).",
+      "switchFailed": "Could not switch user. Is the API running?"
+    }
+  },
+  "common": {
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "dismiss": "Dismiss",
+    "save": "Save",
+    "add": "Add",
+    "remove": "Remove",
+    "close": "Close",
+    "retry": "Retry",
+    "refresh": "Refresh",
+    "back": "Back",
+    "next": "Next",
+    "yes": "Yes",
+    "no": "No",
+    "none": "—",
+    "loading": "Loading…",
+    "required": "{{field}} is required.",
+    "minLength": "Enter at least {{min}} characters.",
+    "moreErrors": "{{first}} (+{{count}} more)"
+  },
+  "errors": {
+    "http": {
+      "0": "The server cannot be reached. Check that the API is running.",
+      "400": "The request was not valid.",
+      "401": "Your session has expired. Please sign in again.",
+      "403": "Your role does not allow this action.",
+      "404": "The requested item was not found.",
+      "409": "Someone else changed this record. Reload and try again.",
+      "500": "The server ran into a problem. Try again shortly.",
+      "default": "The request failed.",
+      "unexpected": "Unexpected error."
+    }
+  },
+  "threshold": {
+    "auto": "✓ Auto-approved (≤ $10,000)",
+    "supervisor": "⚠ Supervisor approval required",
+    "manager": "⚠ Manager approval required"
+  },
+  "party": {
+    "role": "Role",
+    "typeAria": "Party type",
+    "companyName": "Company name",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "phone": "Phone",
+    "emailInvalid": "Enter a valid email address.",
+    "phoneInvalid": "Digits, spaces and + ( ) - only.",
+    "companyNameRequired": "Company name is required.",
+    "personNameRequired": "Enter a first or last name."
+  },
+  "policySearch": {
+    "label": "Search policy by number or client name",
+    "hint": "Type at least 2 characters, e.g. \"POL-2024\" or \"Meridian\".",
+    "noResults": "No policies match \"{{query}}\"."
+  },
+  "enums": {
+    "ClaimStatus": {
+      "Draft": "Draft",
+      "Open": "Open",
+      "UnderInvestigation": "Under Investigation",
+      "PendingPayment": "Pending Payment",
+      "Closed": "Closed",
+      "Reopened": "Reopened",
+      "Withdrawn": "Withdrawn"
+    },
+    "ClaimSeverity": {
+      "Minor": "Minor",
+      "Standard": "Standard",
+      "Critical": "Critical",
+      "Catastrophic": "Catastrophic"
+    },
+    "PartyRole": {
+      "Claimant": "Claimant",
+      "Insured": "Insured",
+      "ThirdParty": "Third Party",
+      "Witness": "Witness",
+      "Attorney": "Attorney"
+    },
+    "PartyType": {
+      "Person": "Person",
+      "Company": "Company"
+    },
+    "AssetType": {
+      "Vehicle": "Vehicle",
+      "Property": "Property",
+      "Person": "Person",
+      "Equipment": "Equipment",
+      "Other": "Other"
+    },
+    "ReserveComponent": {
+      "Indemnity": "Indemnity",
+      "Expense": "Expense",
+      "ALAE": "ALAE",
+      "SubrogationRecoverable": "Subrogation Recoverable"
+    },
+    "ReserveTransactionType": {
+      "Add": "Add",
+      "Adjust": "Adjust",
+      "Reverse": "Reverse"
+    },
+    "ReserveApprovalStatus": {
+      "AutoApproved": "Auto-approved",
+      "PendingApproval": "Pending Approval",
+      "Approved": "Approved",
+      "Rejected": "Rejected",
+      "Cancelled": "Cancelled"
+    },
+    "GlPostingStatus": {
+      "NotQueued": "Not queued",
+      "Pending": "Pending",
+      "Posted": "Posted",
+      "Failed": "Failed",
+      "Cancelled": "Cancelled"
+    },
+    "DocumentType": {
+      "PoliceReport": "Police Report",
+      "MedicalReport": "Medical Report",
+      "Invoice": "Invoice",
+      "Photo": "Photo",
+      "Estimate": "Estimate",
+      "Correspondence": "Correspondence",
+      "Other": "Other"
+    },
+    "PolicyStatus": {
+      "Active": "Active",
+      "Expired": "Expired",
+      "Cancelled": "Cancelled"
+    },
+    "UserRole": {
+      "Handler": "Handler",
+      "Supervisor": "Supervisor",
+      "Manager": "Manager"
+    },
+    "ValidationSeverity": {
+      "Warning": "Warning",
+      "Critical": "Critical"
+    },
+    "ValidationIssueStatus": {
+      "Open": "Open",
+      "Acknowledged": "Acknowledged",
+      "Resolved": "Resolved"
+    },
+    "PerilCategory": {
+      "Property": "Property",
+      "Auto": "Auto",
+      "Liability": "Liability",
+      "Weather": "Weather",
+      "Equipment": "Equipment",
+      "Crime": "Crime",
+      "General": "General"
+    },
+    "AuditEvent": {
+      "CLAIM_CREATED": "Claim created",
+      "STATUS_CHANGED": "Status changed",
+      "PARTY_ADDED": "Party added",
+      "PARTY_REMOVED": "Party removed",
+      "RESERVE_CREATED": "Reserve submitted",
+      "RESERVE_AUTO_APPROVED": "Reserve auto-approved",
+      "RESERVE_APPROVED": "Reserve approved",
+      "RESERVE_REJECTED": "Reserve rejected",
+      "RESERVE_RETRACTED": "Reserve retracted",
+      "GL_POSTING_SIMULATED": "GL posting simulated",
+      "GL_POSTING_FAILED": "GL posting failed",
+      "DOCUMENT_UPLOADED": "Document uploaded",
+      "CLAIM_CLOSED": "Claim closed",
+      "CLAIM_REOPENED": "Claim reopened",
+      "SLA_BREACH_DETECTED": "SLA breach detected",
+      "VALIDATION_ISSUE_ADDED": "Validation issue added"
+    }
+  },
+  "claimsList": {
+    "title": "Claims",
+    "total": "{{count}} claims in total",
+    "logNewClaim": "Log New Claim",
+    "filters": {
+      "search": "Claim number, client or policy",
+      "status": "Status",
+      "lossDate": "Loss date",
+      "from": "From",
+      "to": "To",
+      "handler": "Handler",
+      "causeOfLoss": "Cause of loss",
+      "anyCause": "Any cause",
+      "clear": "Clear filters"
+    },
+    "columns": {
+      "claimNumber": "Claim Number",
+      "policyNumber": "Policy Number",
+      "clientName": "Client Name",
+      "lossDate": "Loss Date",
+      "causeOfLoss": "Cause of Loss",
+      "status": "Status",
+      "totalReserves": "Total Reserves"
+    },
+    "empty": {
+      "title": "No claims yet",
+      "text": "When a loss is reported, log it here and it will show up in this list.",
+      "filteredTitle": "No claims match these filters",
+      "filteredText": "Try a wider date range, another status, or clear the filters."
+    },
+    "failed": {
+      "title": "Claims could not be loaded",
+      "text": "Check that the API is running, then try again."
+    }
+  },
+  "titles": {
+    "app": "Claims Module",
+    "claims": "Claims",
+    "fnol": "Log New Claim",
+    "claim": "Claim"
+  },
+  "paginator": {
+    "itemsPerPage": "Items per page:",
+    "nextPage": "Next page",
+    "previousPage": "Previous page",
+    "firstPage": "First page",
+    "lastPage": "Last page",
+    "range": "{{start}} – {{end}} of {{length}}",
+    "rangeEmpty": "0 of {{length}}"
+  },
+  "fnol": {
+    "title": "Log New Claim",
+    "subtitle": "First notice of loss: policy and loss details, parties, then an optional initial reserve.",
+    "created": "Claim {{claimNumber}} created.",
+    "serverErrors": "Please fix the following:",
+    "step1": {
+      "label": "Policy & loss",
+      "policy": "Policy",
+      "unknownPolicy": "Unknown policy",
+      "clearPolicy": "Remove policy",
+      "effective": "Effective",
+      "coverageIn": "Loss date within policy period",
+      "coverageOut": "Policy expired or loss date outside the policy period",
+      "coverageTypes": "Coverage",
+      "policyRequired": "Select a policy, or switch on \"Unknown policy\" to continue without one.",
+      "loss": "Loss details",
+      "lossDate": "Loss date",
+      "lossTime": "Time",
+      "lossDateRequired": "Loss date is required.",
+      "lossDateFuture": "Loss date cannot be in the future.",
+      "causeOfLoss": "Cause of loss",
+      "causeRequired": "Cause of loss is required.",
+      "causeNotOption": "Pick a cause from the list.",
+      "severity": "Severity",
+      "description": "Loss description",
+      "descriptionCounter": "{{count}} / {{min}} characters minimum",
+      "descriptionMin": "Loss description is required and must be at least {{min}} characters.",
+      "location": "Loss location",
+      "estimatedAmount": "Estimated loss amount",
+      "amountMin": "The amount cannot be negative.",
+      "policeReport": "Police report number"
+    },
+    "step2": {
+      "label": "Parties & risk objects",
+      "parties": "Parties",
+      "addParty": "Add Party",
+      "addThisParty": "Add party",
+      "claimantRequired": "At least one Claimant party is required to open a claim.",
+      "noContacts": "No contact details",
+      "riskObjects": "Risk objects",
+      "addRiskObject": "Add Risk Object",
+      "addThisObject": "Add object",
+      "riskAdvice": "We recommend adding at least one damaged asset (vehicle, property, equipment…).",
+      "assetType": "Asset type",
+      "assetDescription": "Asset description",
+      "assetDescriptionRequired": "Describe the asset.",
+      "assetReference": "Reference",
+      "assetReferenceHint": "Registration, VIN, address…",
+      "damageDescription": "Damage description",
+      "primary": "Primary"
+    },
+    "step3": {
+      "label": "Reserve & review",
+      "reserve": "Initial reserve (optional)",
+      "includeReserve": "Set an initial reserve",
+      "reserveNeedsPolicy": "Reserves can be set once a policy is linked to the claim.",
+      "component": "Reserve component",
+      "amount": "Amount",
+      "negativeAllowed": "Subrogation recoverable may be negative.",
+      "reason": "Reason",
+      "amountPositive": "Reserve amount must be greater than zero.",
+      "summary": "Summary",
+      "warningsTitle": "The claim will be created with these warnings:",
+      "create": "Create Claim",
+      "createDisabled": "Complete steps 1 and 2 first."
+    },
+    "summary": {
+      "policy": "Policy",
+      "unknownPolicy": "Unknown policy",
+      "lossDate": "Loss date",
+      "cause": "Cause of loss",
+      "severity": "Severity",
+      "description": "Description",
+      "location": "Location",
+      "estimatedAmount": "Estimated loss",
+      "parties": "Parties",
+      "riskObjects": "Risk objects",
+      "initialReserve": "Initial reserve"
+    },
+    "warnings": {
+      "noPolicy": "No policy linked. Policy must be associated before reserves can be set.",
+      "outsidePolicy": "Loss date is outside the policy effective period.",
+      "noRiskObjects": "No risk objects were added."
+    },
+    "confirm": {
+      "title": "Create claim with warnings?",
+      "message": "These warnings do not block creation, but must be resolved or acknowledged before the claim can be opened.",
+      "create": "Create anyway",
+      "review": "Review"
+    }
+  },
+  "detail": {
+    "backToList": "Back to claims",
+    "createdBanner": "Claim {{claimNumber}} has been created. It stays in Draft until it is validated and opened.",
+    "notFound": {
+      "title": "Claim not found",
+      "text": "It may have been removed, or the link is wrong."
+    },
+    "loadFailed": {
+      "title": "The claim could not be loaded",
+      "text": "Check that the API is running, then try again."
+    },
+    "header": {
+      "copy": "Copy claim number",
+      "copied": "{{claimNumber}} copied to the clipboard.",
+      "noPolicy": "No policy linked",
+      "handler": "Handler",
+      "unassigned": "Unassigned",
+      "changeStatus": "Change status",
+      "noTransitions": "No further status changes",
+      "roleRequired": "Requires the {{role}} role"
+    },
+    "tabs": {
+      "overview": "Overview",
+      "parties": "Parties",
+      "reserves": "Reserves",
+      "documents": "Documents",
+      "audit": "Audit Log"
+    },
+    "transition": {
+      "title": "Move claim to {{status}}",
+      "message": "{{claimNumber}} will move from {{from}} to {{to}}.",
+      "checklist": "Closure checks",
+      "cc01": "No reserve transactions pending approval",
+      "cc02": "No unresolved critical validation issues",
+      "cc03": "At least one active Claimant",
+      "cc04": "No open reserves (currently {{amount}}); closing with open reserves needs confirmation and a note",
+      "openIssues": "Outstanding validation issues",
+      "issuesHint": "Critical issues must be fixed and warnings acknowledged (Overview tab) before the claim can be opened.",
+      "confirmOpenReserves": "I confirm closing the claim with open reserves of {{amount}}.",
+      "reason": "Reason",
+      "justification": "Justification note",
+      "confirm": "Move to {{status}}",
+      "done": "Claim status changed to {{status}}."
+    },
+    "overview": {
+      "lossEvent": "Loss event",
+      "lossDate": "Loss date",
+      "reported": "Reported",
+      "cause": "Cause of loss",
+      "location": "Location",
+      "severity": "Severity",
+      "estimatedAmount": "Estimated loss",
+      "policeReport": "Police report",
+      "description": "Description",
+      "policy": "Policy",
+      "policyNumber": "Policy number",
+      "client": "Client",
+      "period": "Effective period",
+      "noPolicy": "No policy linked. Reserves are blocked until a policy is associated.",
+      "linkPolicy": "Link policy",
+      "policyLinked": "Policy {{policy}} linked.",
+      "validation": "Validation issues",
+      "noIssues": "No validation issues.",
+      "acknowledge": "Acknowledge",
+      "acknowledgeTitle": "Acknowledge warning",
+      "acknowledgeNote": "Note",
+      "acknowledged": "Warning acknowledged.",
+      "riskObjects": "Risk objects",
+      "noRiskObjects": "No risk objects recorded.",
+      "notes": "Internal notes",
+      "notesLabel": "Notes",
+      "notesSaved": "Notes saved."
+    },
+    "parties": {
+      "title": "Parties",
+      "name": "Name",
+      "state": "State",
+      "active": "Active",
+      "inactive": "Inactive",
+      "lastClaimant": "The last Claimant cannot be removed.",
+      "empty": "No parties yet",
+      "added": "Party added.",
+      "removeTitle": "Remove party",
+      "removeMessage": "{{name}} will be marked inactive on this claim.",
+      "removed": "Party removed."
+    },
+    "reserves": {
+      "title": "Reserves",
+      "totalApproved": "Approved total",
+      "totalPending": "Pending",
+      "overrideActive": "Reserve limit override active",
+      "override": "Set limit override",
+      "overrideHint": "Allow approved reserves above $10,000,000 on this claim",
+      "overrideTitle": "Set reserve limit override",
+      "overrideMessage": "Approved reserves on this claim will be allowed to exceed $10,000,000. This is recorded in the audit log.",
+      "overrideSet": "Reserve limit override set.",
+      "add": "Add Reserve",
+      "needsPolicy": "Link a policy to the claim before setting reserves.",
+      "locked": "The claim is closed or withdrawn.",
+      "pending": "{{amount}} pending approval",
+      "noPending": "Nothing pending",
+      "pendingTooltip": "Reserve transactions are waiting for approval",
+      "awaiting": "Awaiting {{role}} approval",
+      "rejectedBy": "Rejected by {{name}}",
+      "auto": "Automatic",
+      "retryPosting": "Retry GL posting",
+      "retryQueued": "GL posting queued again.",
+      "approve": "Approve",
+      "approveTitle": "Approve reserve",
+      "approveMessage": "Approve {{component}} reserve of {{amount}} submitted by {{submitter}}? The GL posting is queued straight away.",
+      "approved": "Reserve approved; GL posting queued.",
+      "reject": "Reject",
+      "rejectTitle": "Reject reserve",
+      "rejectMessage": "Reject the reserve transaction of {{amount}}? The submitter can submit a new amount.",
+      "rejectReason": "Rejection reason",
+      "rejected": "Reserve rejected.",
+      "retract": "Retract",
+      "retractTitle": "Retract reserve",
+      "retractMessage": "Withdraw this pending transaction? It will be marked Cancelled and stay in the history.",
+      "retracted": "Reserve retracted.",
+      "selfApproval": "Self-approval is not permitted.",
+      "noAuthority": "Your role cannot approve this amount ({{role}} required).",
+      "empty": "No reserve transactions yet",
+      "emptyText": "Use Add Reserve to open the first reserve component.",
+      "columns": {
+        "date": "Date",
+        "type": "Type",
+        "component": "Component",
+        "amount": "Amount",
+        "status": "Status",
+        "submittedBy": "Submitted by",
+        "approvedBy": "Approved by",
+        "posting": "GL posting"
+      }
+    },
+    "addReserve": {
+      "title": "Add Reserve",
+      "balance": "Current balance: {{amount}}",
+      "transactionType": "Transaction",
+      "typeHint": {
+        "Add": "Opens the component or increases it by the amount.",
+        "Adjust": "Changes the balance by a positive or negative amount.",
+        "Reverse": "Takes the whole outstanding balance back to zero."
+      },
+      "delta": "Change (+ / −)",
+      "amountRequired": "Amount is required.",
+      "notZero": "The amount must not be zero.",
+      "belowZero": "The balance of this component cannot go below zero.",
+      "nothingToReverse": "There is no outstanding balance to reverse.",
+      "capWarning": "Total reserves will exceed $10,000,000. A Manager override is required before approval.",
+      "reason": "Reason for the change",
+      "reasonRequired": "A reason is required.",
+      "submit": "Submit reserve",
+      "submittedApproved": "Reserve auto-approved; GL posting queued.",
+      "submittedPending": "Reserve submitted and waiting for approval."
+    },
+    "documents": {
+      "upload": "Upload a document",
+      "chooseFile": "Choose file",
+      "noFile": "No file selected",
+      "type": "Document type",
+      "notes": "Description (optional)",
+      "uploadButton": "Upload",
+      "rules": "PDF, JPEG, PNG, DOCX, XLSX, TXT or CSV, up to 50 MB.",
+      "badType": "This file type is not allowed.",
+      "tooLarge": "The file is larger than 50 MB.",
+      "empty_file": "The file is empty.",
+      "uploaded": "{{name}} uploaded.",
+      "download": "Download",
+      "noLink": "No download link is available for this document.",
+      "empty": "No documents yet",
+      "columns": {
+        "name": "Name",
+        "type": "Type",
+        "uploadedAt": "Uploaded",
+        "uploadedBy": "Uploaded by",
+        "size": "Size"
+      }
+    },
+    "audit": {
+      "title": "Audit log",
+      "readOnly": "Append-only; entries cannot be edited or deleted",
+      "system": "System",
+      "empty": "No audit entries yet"
+    }
+  }
+}
