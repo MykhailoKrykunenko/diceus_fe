@@ -1,0 +1,106 @@
+<div class="tab">
+  <div class="toolbar">
+    <h3>{{ 'detail.parties.title' | transloco }}</h3>
+    <button mat-flat-button (click)="openForm()" [disabled]="formOpen() || store.busy()">
+      <mat-icon>person_add</mat-icon>{{ 'fnol.step2.addParty' | transloco }}
+    </button>
+  </div>
+
+  @if (store.activeClaimantCount() === 0) {
+    <div class="banner warning">
+      <mat-icon>warning</mat-icon>
+      <span>{{ 'fnol.step2.claimantRequired' | transloco }}</span>
+    </div>
+  }
+
+  @if (formOpen()) {
+    <div class="draft-row">
+      <app-party-fields [form]="form()" [submitted]="submitted()" />
+      @if (serverErrors().length) {
+        <div class="banner error">
+          <mat-icon>error</mat-icon>
+          <ul>
+            @for (m of serverErrors(); track m) {
+              <li>{{ m }}</li>
+            }
+          </ul>
+        </div>
+      }
+      <div class="draft-actions">
+        <button mat-button (click)="formOpen.set(false)">
+          {{ 'common.cancel' | transloco }}
+        </button>
+        <button mat-flat-button (click)="save()" [disabled]="store.busy()">
+          {{ 'fnol.step2.addThisParty' | transloco }}
+        </button>
+      </div>
+    </div>
+  }
+
+  <table mat-table [dataSource]="store.claim()?.parties ?? []" class="table-wrap">
+    <ng-container matColumnDef="role">
+      <th mat-header-cell *matHeaderCellDef>{{ 'party.role' | transloco }}</th>
+      <td mat-cell *matCellDef="let p">
+        <span class="pill" [class.info]="p.partyRole === 'Claimant'">{{
+          p.partyRole | label: 'PartyRole'
+        }}</span>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef>{{ 'detail.parties.name' | transloco }}</th>
+      <td mat-cell *matCellDef="let p">
+        <div class="name">
+          <mat-icon>{{ p.partyType === 'Company' ? 'business' : 'person' }}</mat-icon>
+          {{ partyName(p) }}
+        </div>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef>{{ 'party.email' | transloco }}</th>
+      <td mat-cell *matCellDef="let p">
+        @if (p.email) {
+          <a [href]="'mailto:' + p.email">{{ p.email }}</a>
+        } @else {
+          {{ 'common.none' | transloco }}
+        }
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="phone">
+      <th mat-header-cell *matHeaderCellDef>{{ 'party.phone' | transloco }}</th>
+      <td mat-cell *matCellDef="let p">{{ p.phone || ('common.none' | transloco) }}</td>
+    </ng-container>
+    <ng-container matColumnDef="state">
+      <th mat-header-cell *matHeaderCellDef>{{ 'detail.parties.state' | transloco }}</th>
+      <td mat-cell *matCellDef="let p">
+        <span class="pill" [class.success]="p.isActive">{{
+          (p.isActive ? 'detail.parties.active' : 'detail.parties.inactive') | transloco
+        }}</span>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let p" class="actions">
+        @if (p.isActive) {
+          <span [matTooltip]="isLastClaimant(p) ? ('detail.parties.lastClaimant' | transloco) : ''">
+            <button
+              mat-icon-button
+              (click)="remove(p)"
+              [disabled]="isLastClaimant(p) || store.busy()"
+              [attr.aria-label]="'common.remove' | transloco"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          </span>
+        }
+      </td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="columns"></tr>
+    <tr mat-row *matRowDef="let row; columns: columns" [class.inactive]="!row.isActive"></tr>
+  </table>
+  @if (!store.claim()?.parties?.length) {
+    <div class="empty-state">
+      <mat-icon>group_off</mat-icon>
+      <h3>{{ 'detail.parties.empty' | transloco }}</h3>
+    </div>
+  }
+</div>

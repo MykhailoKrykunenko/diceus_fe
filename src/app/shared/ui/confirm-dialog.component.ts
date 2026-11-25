@@ -35,60 +35,8 @@ export type ConfirmDialogResult = false | { reason: string };
     ReactiveFormsModule,
     TranslocoPipe,
   ],
-  template: `
-    <h2 mat-dialog-title>{{ data.title }}</h2>
-    <mat-dialog-content>
-      @if (data.message) {
-        <p>{{ data.message }}</p>
-      }
-      @if (data.warnings?.length) {
-        <div class="banner warning">
-          <mat-icon>warning</mat-icon>
-          <ul>
-            @for (w of data.warnings; track w) {
-              <li>{{ w }}</li>
-            }
-          </ul>
-        </div>
-      }
-      @if (data.reason) {
-        <mat-form-field class="full-width" subscriptSizing="dynamic">
-          <mat-label>{{ data.reason.label }}</mat-label>
-          <textarea matInput rows="3" [formControl]="reason" cdkFocusInitial></textarea>
-          @if (reason.hasError('required')) {
-            <mat-error>{{ 'common.required' | transloco: { field: data.reason.label } }}</mat-error>
-          }
-          @if (reason.hasError('minlength')) {
-            <mat-error>{{
-              'common.minLength' | transloco: { min: data.reason.minLength }
-            }}</mat-error>
-          }
-        </mat-form-field>
-      }
-    </mat-dialog-content>
-    <mat-dialog-actions align="end">
-      <button mat-button [mat-dialog-close]="false">
-        {{ data.cancelText ?? ('common.cancel' | transloco) }}
-      </button>
-      <button
-        mat-flat-button
-        [class.danger]="data.tone === 'danger'"
-        [disabled]="data.reason && reason.invalid"
-        (click)="confirm()"
-      >
-        {{ data.confirmText ?? ('common.confirm' | transloco) }}
-      </button>
-    </mat-dialog-actions>
-  `,
-  styles: `
-    mat-dialog-content {
-      min-width: 420px;
-    }
-
-    .danger {
-      --mat-button-filled-container-color: var(--color-danger);
-    }
-  `,
+  templateUrl: './confirm-dialog.component.html',
+  styleUrl: './confirm-dialog.component.scss',
 })
 export class ConfirmDialogComponent {
   protected readonly data = inject<ConfirmDialogData>(MAT_DIALOG_DATA);

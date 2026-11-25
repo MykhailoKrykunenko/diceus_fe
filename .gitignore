@@ -43,5 +43,3 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 
-# postcss-angular (stylelint for inline component styles) logs
-/.postcss-angular

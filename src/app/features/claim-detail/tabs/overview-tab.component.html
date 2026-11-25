@@ -1,0 +1,164 @@
+@let claim = store.claim()!;
+@let loss = claim.lossEvent;
+<div class="grid">
+  <section class="panel">
+    <h3>{{ 'detail.overview.lossEvent' | transloco }}</h3>
+    <dl>
+      <dt>{{ 'detail.overview.lossDate' | transloco }}</dt>
+      <dd>{{ loss.lossDate | date: 'medium' }}</dd>
+      <dt>{{ 'detail.overview.reported' | transloco }}</dt>
+      <dd>{{ loss.reportDate | date: 'medium' }}</dd>
+      <dt>{{ 'detail.overview.cause' | transloco }}</dt>
+      <dd>
+        {{ loss.causeOfLossName }} <span class="muted mono">{{ loss.causeOfLossCode }}</span>
+        <span class="pill">{{ loss.perilCategory | label: 'PerilCategory' }}</span>
+      </dd>
+      <dt>{{ 'detail.overview.location' | transloco }}</dt>
+      <dd>{{ loss.lossLocation || ('common.none' | transloco) }}</dd>
+      <dt>{{ 'detail.overview.severity' | transloco }}</dt>
+      <dd>
+        @if (claim.severity) {
+          <span
+            class="pill"
+            [class.danger]="claim.severity === 'Critical' || claim.severity === 'Catastrophic'"
+            [class.info]="claim.severity === 'Standard'"
+          >
+            {{ claim.severity | label: 'ClaimSeverity' }}
+          </span>
+        } @else {
+          {{ 'common.none' | transloco }}
+        }
+      </dd>
+      <dt>{{ 'detail.overview.estimatedAmount' | transloco }}</dt>
+      <dd>
+        @if (loss.estimatedLossAmount !== null) {
+          {{ loss.estimatedLossAmount | currency: 'USD' }}
+        } @else {
+          {{ 'common.none' | transloco }}
+        }
+      </dd>
+      <dt>{{ 'detail.overview.policeReport' | transloco }}</dt>
+      <dd>{{ loss.policeReportNumber || ('common.none' | transloco) }}</dd>
+    </dl>
+    <h4>{{ 'detail.overview.description' | transloco }}</h4>
+    <p class="description">{{ loss.lossDescription }}</p>
+  </section>
+
+  <div class="side">
+    <section class="panel">
+      <h3>{{ 'detail.overview.policy' | transloco }}</h3>
+      @if (claim.policyNumber) {
+        <dl>
+          <dt>{{ 'detail.overview.policyNumber' | transloco }}</dt>
+          <dd class="mono">{{ claim.policyNumber }}</dd>
+          <dt>{{ 'detail.overview.client' | transloco }}</dt>
+          <dd>{{ claim.clientName }}</dd>
+          <dt>{{ 'detail.overview.period' | transloco }}</dt>
+          <dd>
+            {{ claim.policyEffectiveDate | date: 'mediumDate' }} →
+            {{ claim.policyExpirationDate | date: 'mediumDate' }}
+          </dd>
+        </dl>
+      } @else {
+        <div class="banner warning">
+          <mat-icon>link_off</mat-icon>
+          <span>{{ 'detail.overview.noPolicy' | transloco }}</span>
+        </div>
+        <app-policy-search (selected)="pickedPolicy.set($event)" [disabled]="store.busy()" />
+        @if (pickedPolicy(); as p) {
+          <div class="link-row">
+            <span
+              ><span class="mono">{{ p.policyNumber }}</span> — {{ p.clientName }}</span
+            >
+            <button mat-flat-button (click)="linkPolicy(p)" [disabled]="store.busy()">
+              <mat-icon>link</mat-icon>{{ 'detail.overview.linkPolicy' | transloco }}
+            </button>
+          </div>
+        }
+      }
+    </section>
+
+    <section class="panel">
+      <h3>{{ 'detail.overview.validation' | transloco }}</h3>
+      @for (issue of claim.validationIssues; track issue.id) {
+        <div class="issue" [attr.data-status]="issue.status">
+          <mat-icon
+            [class.critical]="issue.severity === 'Critical'"
+            [class.warning]="issue.severity === 'Warning'"
+          >
+            {{
+              issue.status !== 'Open'
+                ? 'task_alt'
+                : issue.severity === 'Critical'
+                  ? 'error'
+                  : 'warning'
+            }}
+          </mat-icon>
+          <div class="grow">
+            <div>{{ issue.message }}</div>
+            <div class="muted small">
+              {{ issue.ruleCode }} · {{ issue.severity | label: 'ValidationSeverity' }} ·
+              {{ issue.status | label: 'ValidationIssueStatus' }}
+              @if (issue.resolutionNote) {
+                · “{{ issue.resolutionNote }}”
+              }
+            </div>
+          </div>
+          @if (issue.status === 'Open' && issue.severity === 'Warning') {
+            <button mat-stroked-button (click)="acknowledge(issue)" [disabled]="store.busy()">
+              {{ 'detail.overview.acknowledge' | transloco }}
+            </button>
+          }
+        </div>
+      } @empty {
+        <div class="muted">{{ 'detail.overview.noIssues' | transloco }}</div>
+      }
+    </section>
+  </div>
+
+  <section class="panel">
+    <h3>{{ 'detail.overview.riskObjects' | transloco }}</h3>
+    @for (o of claim.riskObjects; track o.id) {
+      <div class="risk">
+        <mat-icon>inventory_2</mat-icon>
+        <div>
+          <div class="title-line">
+            <strong>{{ o.assetDescription }}</strong>
+            <span class="pill">{{ o.assetType | label: 'AssetType' }}</span>
+            @if (o.isPrimary) {
+              <span class="pill info">{{ 'fnol.step2.primary' | transloco }}</span>
+            }
+          </div>
+          @if (o.assetReference) {
+            <div class="muted mono small">{{ o.assetReference }}</div>
+          }
+          @if (o.damageDescription) {
+            <div class="small">{{ o.damageDescription }}</div>
+          }
+        </div>
+      </div>
+    } @empty {
+      <div class="muted">{{ 'detail.overview.noRiskObjects' | transloco }}</div>
+    }
+  </section>
+
+  <section class="panel">
+    <h3>{{ 'detail.overview.notes' | transloco }}</h3>
+    <mat-form-field class="full-width">
+      <mat-label>{{ 'detail.overview.notesLabel' | transloco }}</mat-label>
+      <textarea matInput rows="5" [formControl]="notes"></textarea>
+    </mat-form-field>
+    <div class="notes-actions">
+      <button mat-button (click)="resetNotes()" [disabled]="!notes.dirty || store.busy()">
+        {{ 'common.cancel' | transloco }}
+      </button>
+      <button
+        mat-flat-button
+        (click)="saveNotes()"
+        [disabled]="!notes.dirty || notes.invalid || store.busy()"
+      >
+        {{ 'common.save' | transloco }}
+      </button>
+    </div>
+  </section>
+</div>

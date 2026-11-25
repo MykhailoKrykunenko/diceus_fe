@@ -9,7 +9,7 @@
     "test": "ng test",
     "lint": "ng lint",
     "lint:fix": "ng lint --fix",
-    "lint:styles": "stylelint \"src/**/*.{scss,ts}\"",
+    "lint:styles": "stylelint \"src/**/*.scss\"",
     "lint:styles:fix": "stylelint \"src/**/*.scss\" --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -42,7 +42,6 @@
     "husky": "^9.1.7",
     "jsdom": "^31.0.0",
     "lint-staged": "^17.6.2",
-    "postcss-angular": "^2.0.0",
     "prettier": "^3.8.1",
     "stylelint": "^18.1.0",
     "stylelint-config-standard-scss": "^18.0.0",
@@ -53,7 +52,6 @@
   "lint-staged": {
     "*.ts": [
       "eslint --fix --max-warnings 0",
-      "stylelint",
       "prettier --write"
     ],
     "*.html": [

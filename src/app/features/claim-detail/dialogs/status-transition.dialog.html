@@ -1,0 +1,100 @@
+@let claim = store.claim()!;
+<h2 mat-dialog-title>
+  {{ 'detail.transition.title' | transloco: { status: (target | label: 'ClaimStatus') } }}
+</h2>
+<mat-dialog-content>
+  <p>
+    {{
+      'detail.transition.message'
+        | transloco
+          : {
+              claimNumber: claim.claimNumber,
+              from: (claim.status | label: 'ClaimStatus'),
+              to: (target | label: 'ClaimStatus'),
+            }
+    }}
+  </p>
+  @if (data.transition.description) {
+    <p class="muted">{{ data.transition.description }}</p>
+  }
+
+  @if (checklist().length) {
+    <h4>{{ 'detail.transition.checklist' | transloco }}</h4>
+    <ul class="checklist">
+      @for (item of checklist(); track item.code) {
+        <li
+          [class.ok]="item.ok"
+          [class.warn]="!item.ok && item.warning"
+          [class.fail]="!item.ok && !item.warning"
+        >
+          <mat-icon>{{ item.ok ? 'check_circle' : item.warning ? 'warning' : 'cancel' }}</mat-icon>
+          <span
+            ><strong>{{ item.code }}</strong>
+            {{
+              item.textKey | transloco: { amount: (store.openReserveTotal() | currency: 'USD') }
+            }}</span
+          >
+        </li>
+      }
+    </ul>
+  }
+
+  @if (openIssues().length) {
+    <h4>{{ 'detail.transition.openIssues' | transloco }}</h4>
+    <ul class="checklist">
+      @for (issue of openIssues(); track issue.id) {
+        <li
+          [class.fail]="issue.severity === 'Critical'"
+          [class.warn]="issue.severity === 'Warning'"
+        >
+          <mat-icon>{{ issue.severity === 'Critical' ? 'cancel' : 'warning' }}</mat-icon>
+          <span>{{ issue.message }}</span>
+        </li>
+      }
+    </ul>
+    <p class="muted">{{ 'detail.transition.issuesHint' | transloco }}</p>
+  }
+
+  @if (needsOpenReserveConfirmation()) {
+    <mat-checkbox [formControl]="confirmOpenReserves">
+      {{
+        'detail.transition.confirmOpenReserves'
+          | transloco: { amount: (store.openReserveTotal() | currency: 'USD') }
+      }}
+    </mat-checkbox>
+  }
+
+  @if (needsReason()) {
+    <mat-form-field class="full-width reason">
+      <mat-label>{{ reasonLabelKey() | transloco }}</mat-label>
+      <textarea matInput rows="3" [formControl]="reason"></textarea>
+      @if (reason.hasError('required')) {
+        <mat-error>{{
+          'common.required' | transloco: { field: (reasonLabelKey() | transloco) }
+        }}</mat-error>
+      }
+    </mat-form-field>
+  }
+
+  @if (serverErrors().length) {
+    <div class="banner error" role="alert">
+      <mat-icon>error</mat-icon>
+      <ul>
+        @for (m of serverErrors(); track m) {
+          <li>{{ m }}</li>
+        }
+      </ul>
+    </div>
+  }
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close [disabled]="saving()">
+    {{ 'common.cancel' | transloco }}
+  </button>
+  <button mat-flat-button (click)="submit()" [disabled]="!canSubmit()">
+    @if (saving()) {
+      <mat-progress-spinner mode="indeterminate" diameter="18" class="spinner" />
+    }
+    {{ 'detail.transition.confirm' | transloco: { status: (target | label: 'ClaimStatus') } }}
+  </button>
+</mat-dialog-actions>

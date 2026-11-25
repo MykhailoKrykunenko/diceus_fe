@@ -28,13 +28,14 @@ npm run build
 | Tool                          | What it checks                                                                        | Command                                           |
 | ----------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------- |
 | ESLint + angular-eslint       | TypeScript and templates (recommended + accessibility, OnPush, signals, control flow) | `npm run lint` / `npm run lint:fix`               |
-| Stylelint (standard-scss)     | `.scss` files and inline component styles (via postcss-angular)                       | `npm run lint:styles` / `npm run lint:styles:fix` |
+| Stylelint (standard-scss)     | component and global `.scss` files                                                    | `npm run lint:styles` / `npm run lint:styles:fix` |
 | Prettier                      | formatting of everything (LF line endings, `.gitattributes`)                          | `npm run format` / `npm run format:check`         |
 | All of the above + unit tests |                                                                                       | `npm run check`                                   |
 
-A Husky pre-commit hook runs lint-staged on the staged files: ESLint `--fix`, Stylelint (`--fix` for
-`.scss` only) and Prettier. Inline styles in `.ts` files are checked but never auto-fixed: `stylelint --fix`
-with postcss-angular empties `.ts` files that have no styles.
+A Husky pre-commit hook runs lint-staged on the staged files: ESLint `--fix`, Stylelint `--fix` and Prettier.
+
+Components keep their template and styles in sibling `.html` / `.scss` files; only tiny components (e.g. the
+status chip) keep them inline.
 
 Sign-in is mocked: the app asks `POST /api/auth/token` for a JWT for one of the seeded users
 (`alice.handler`, `ben.handler`, `carol.supervisor`, `david.manager`). Switch user/role from the menu in the

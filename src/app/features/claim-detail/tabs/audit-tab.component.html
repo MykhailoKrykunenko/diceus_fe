@@ -1,0 +1,113 @@
+@let page = store.audit();
+<div class="tab">
+  <div class="toolbar">
+    <h3>{{ 'detail.audit.title' | transloco }}</h3>
+    <span class="muted lock-note"
+      ><mat-icon inline>lock</mat-icon> {{ 'detail.audit.readOnly' | transloco }}</span
+    >
+  </div>
+  <div class="progress-slot">
+    @if (store.auditLoading()) {
+      <mat-progress-bar mode="indeterminate" />
+    }
+  </div>
+  <ol class="timeline scroll-area">
+    @for (e of page?.items ?? []; track e.id) {
+      <li>
+        <div class="time">{{ e.createdAt | date: 'medium' }}</div>
+        <div class="dot" [attr.data-tone]="tone(e.eventType)"></div>
+        <div class="body">
+          <div class="head">
+            <span class="pill event" [attr.data-tone]="tone(e.eventType)">{{
+              e.eventType | label: 'AuditEvent'
+            }}</span>
+            <span class="muted user">
+              <mat-icon inline>{{ e.createdByUserId ? 'person' : 'smart_toy' }}</mat-icon>
+              {{ e.createdByName ?? ('detail.audit.system' | transloco) }}
+            </span>
+          </div>
+          <div class="description">{{ e.description }}</div>
+          @if (e.oldValue || e.newValue) {
+            @let open = expanded().has(e.id);
+            <div class="values">
+              @if (!open) {
+                @if (e.oldValue) {
+                  <span class="json-line mono">{{ e.oldValue }}</span>
+                }
+                @if (e.oldValue && e.newValue) {
+                  <mat-icon class="arrow">arrow_forward</mat-icon>
+                }
+                @if (e.newValue) {
+                  <span class="json-line mono">{{ e.newValue }}</span>
+                }
+              }
+              <button
+                mat-icon-button
+                class="small-button"
+                (click)="toggle(e.id)"
+                [matTooltip]="(open ? 'detail.audit.collapse' : 'detail.audit.expand') | transloco"
+              >
+                <mat-icon>{{ open ? 'unfold_less' : 'unfold_more' }}</mat-icon>
+              </button>
+              <button
+                mat-icon-button
+                class="small-button"
+                (click)="copy(e)"
+                [matTooltip]="'detail.audit.copy' | transloco"
+              >
+                <mat-icon>content_copy</mat-icon>
+              </button>
+            </div>
+            @if (open) {
+              <div class="json-full">
+                @if (e.oldValue) {
+                  <div>
+                    @if (e.newValue) {
+                      <div class="json-label">{{ 'detail.audit.before' | transloco }}</div>
+                    }
+                    <pre class="mono">{{ pretty(e.oldValue) }}</pre>
+                  </div>
+                }
+                @if (e.newValue) {
+                  <div>
+                    @if (e.oldValue) {
+                      <div class="json-label">{{ 'detail.audit.after' | transloco }}</div>
+                    }
+                    <pre class="mono">{{ pretty(e.newValue) }}</pre>
+                  </div>
+                }
+              </div>
+            }
+          }
+          @if (e.relatedEntityType) {
+            @let target = entityTab(e);
+            @if (target) {
+              <button mat-button class="entity" (click)="openEntity.emit(target)">
+                <mat-icon>link</mat-icon>{{ e.relatedEntityType }} ·
+                {{ shortId(e.relatedEntityId) }}
+              </button>
+            } @else {
+              <span class="muted entity-text"
+                >{{ e.relatedEntityType }} · {{ shortId(e.relatedEntityId) }}</span
+              >
+            }
+          }
+        </div>
+      </li>
+    } @empty {
+      @if (!store.auditLoading()) {
+        <div class="empty-state">
+          <mat-icon>history</mat-icon>
+          <h3>{{ 'detail.audit.empty' | transloco }}</h3>
+        </div>
+      }
+    }
+  </ol>
+  <mat-paginator
+    [length]="page?.totalCount ?? 0"
+    [pageIndex]="store.auditPage()"
+    [pageSize]="store.auditPageSize()"
+    [pageSizeOptions]="[10, 20, 50]"
+    (page)="onPage($event)"
+  />
+</div>

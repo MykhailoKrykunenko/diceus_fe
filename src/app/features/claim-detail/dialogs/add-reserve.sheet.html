@@ -1,0 +1,103 @@
+<div class="sheet">
+  <header>
+    <h2>{{ 'detail.addReserve.title' | transloco }}</h2>
+    <button mat-icon-button mat-dialog-close [disabled]="saving()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="body">
+    <mat-form-field class="full-width">
+      <mat-label>{{ 'fnol.step3.component' | transloco }}</mat-label>
+      <mat-select formControlName="component">
+        @for (c of components; track c) {
+          <mat-option [value]="c">{{ c | label: 'ReserveComponent' }}</mat-option>
+        }
+      </mat-select>
+      <mat-hint>{{
+        'detail.addReserve.balance' | transloco: { amount: (balance() | currency: 'USD') }
+      }}</mat-hint>
+    </mat-form-field>
+
+    <div class="label">{{ 'detail.addReserve.transactionType' | transloco }}</div>
+    <mat-button-toggle-group formControlName="transactionType" class="full-width types">
+      @for (t of types; track t) {
+        <mat-button-toggle [value]="t" [disabled]="t !== 'Add' && balance() === 0">{{
+          t | label: 'ReserveTransactionType'
+        }}</mat-button-toggle>
+      }
+    </mat-button-toggle-group>
+    <div class="muted hint">
+      {{ 'detail.addReserve.typeHint.' + values().transactionType | transloco }}
+    </div>
+
+    @if (values().transactionType !== 'Reverse') {
+      <mat-form-field class="full-width">
+        <mat-label>{{
+          (values().transactionType === 'Adjust' ? 'detail.addReserve.delta' : 'fnol.step3.amount')
+            | transloco
+        }}</mat-label>
+        <span matTextPrefix>$&nbsp;</span>
+        <input matInput type="number" step="0.01" formControlName="amount" />
+        @if (form.controls.amount.hasError('required')) {
+          <mat-error>{{ 'detail.addReserve.amountRequired' | transloco }}</mat-error>
+        }
+      </mat-form-field>
+    }
+
+    @if (amountError(); as key) {
+      <div class="banner error">
+        <mat-icon>error</mat-icon><span>{{ key | transloco }}</span>
+      </div>
+    }
+    @if (threshold(); as t) {
+      <div
+        class="banner"
+        [class.success]="t.tone === 'success'"
+        [class.warning]="t.tone === 'warning'"
+      >
+        <span>{{ t.labelKey | transloco }}</span>
+      </div>
+    }
+    @if (exceedsCap()) {
+      <div class="banner warning">
+        <mat-icon>warning</mat-icon><span>{{ 'detail.addReserve.capWarning' | transloco }}</span>
+      </div>
+    }
+
+    <mat-form-field class="full-width">
+      <mat-label>{{ 'detail.addReserve.reason' | transloco }}</mat-label>
+      <textarea matInput rows="3" formControlName="changeReason" required></textarea>
+      @if (form.controls.changeReason.hasError('required')) {
+        <mat-error>{{ 'detail.addReserve.reasonRequired' | transloco }}</mat-error>
+      }
+    </mat-form-field>
+
+    @if (serverErrors().length) {
+      <div class="banner error" role="alert">
+        <mat-icon>error</mat-icon>
+        <ul>
+          @for (m of serverErrors(); track m) {
+            <li>{{ m }}</li>
+          }
+        </ul>
+      </div>
+    }
+
+    <div class="actions">
+      <button mat-button type="button" mat-dialog-close [disabled]="saving()">
+        {{ 'common.cancel' | transloco }}
+      </button>
+      <button
+        mat-flat-button
+        type="submit"
+        [disabled]="saving() || form.invalid || !!amountError()"
+      >
+        @if (saving()) {
+          <mat-progress-spinner mode="indeterminate" diameter="18" class="spinner" />
+        }
+        {{ 'detail.addReserve.submit' | transloco }}
+      </button>
+    </div>
+  </form>
+</div>

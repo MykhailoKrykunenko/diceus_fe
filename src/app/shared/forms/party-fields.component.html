@@ -1,0 +1,61 @@
+@let f = form();
+<div class="fields" [formGroup]="f">
+  <mat-form-field class="role">
+    <mat-label>{{ 'party.role' | transloco }}</mat-label>
+    <mat-select formControlName="partyRole">
+      @for (role of roles; track role) {
+        <mat-option [value]="role">{{ role | label: 'PartyRole' }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-button-toggle-group
+    formControlName="partyType"
+    [attr.aria-label]="'party.typeAria' | transloco"
+    class="type-toggle"
+  >
+    <mat-button-toggle value="Person">{{ 'Person' | label: 'PartyType' }}</mat-button-toggle>
+    <mat-button-toggle value="Company">{{ 'Company' | label: 'PartyType' }}</mat-button-toggle>
+  </mat-button-toggle-group>
+
+  @if (f.controls.partyType.value === 'Company') {
+    <mat-form-field class="wide">
+      <mat-label>{{ 'party.companyName' | transloco }}</mat-label>
+      <input matInput formControlName="companyName" required />
+    </mat-form-field>
+  } @else {
+    <mat-form-field>
+      <mat-label>{{ 'party.firstName' | transloco }}</mat-label>
+      <input matInput formControlName="firstName" />
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>{{ 'party.lastName' | transloco }}</mat-label>
+      <input matInput formControlName="lastName" />
+    </mat-form-field>
+  }
+
+  <mat-form-field>
+    <mat-label>{{ 'party.email' | transloco }}</mat-label>
+    <input matInput type="email" formControlName="email" />
+    @if (f.controls.email.hasError('email')) {
+      <mat-error>{{ 'party.emailInvalid' | transloco }}</mat-error>
+    }
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>{{ 'party.phone' | transloco }}</mat-label>
+    <input matInput type="tel" formControlName="phone" />
+    @if (f.controls.phone.hasError('pattern')) {
+      <mat-error>{{ 'party.phoneInvalid' | transloco }}</mat-error>
+    }
+  </mat-form-field>
+</div>
+@if (showNameError()) {
+  <div class="name-error">
+    {{
+      (f.controls.partyType.value === 'Company'
+        ? 'party.companyNameRequired'
+        : 'party.personNameRequired'
+      ) | transloco
+    }}
+  </div>
+}

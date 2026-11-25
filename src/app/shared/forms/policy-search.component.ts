@@ -46,57 +46,8 @@ import { ReferenceApi } from '../../core/api/reference-api.service';
     TranslocoPipe,
     LabelPipe,
   ],
-  template: `
-    <mat-form-field class="full-width">
-      <mat-label>{{ 'policySearch.label' | transloco }}</mat-label>
-      <mat-icon matPrefix>search</mat-icon>
-      <input matInput [formControl]="query" [matAutocomplete]="auto" />
-      @if (searching()) {
-        <mat-progress-spinner matSuffix mode="indeterminate" diameter="18" />
-      }
-      <mat-hint>{{ 'policySearch.hint' | transloco }}</mat-hint>
-      <mat-autocomplete
-        #auto="matAutocomplete"
-        (optionSelected)="select($event)"
-        [displayWith]="display"
-      >
-        @for (p of results(); track p.id) {
-          <mat-option [value]="p">
-            <div class="option">
-              <div>
-                <span class="mono">{{ p.policyNumber }}</span> · {{ p.clientName }}
-              </div>
-              <div class="muted meta">
-                {{ p.effectiveDate }} → {{ p.expirationDate }} ·
-                {{ p.status | label: 'PolicyStatus' }}
-              </div>
-            </div>
-          </mat-option>
-        }
-        @if (noResults()) {
-          <mat-option disabled>{{
-            'policySearch.noResults' | transloco: { query: query.value }
-          }}</mat-option>
-        }
-      </mat-autocomplete>
-    </mat-form-field>
-  `,
-  styles: `
-    .option {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.3;
-      padding: 4px 0;
-    }
-
-    .meta {
-      font: var(--mat-sys-body-small);
-    }
-
-    mat-progress-spinner {
-      margin-right: 12px;
-    }
-  `,
+  templateUrl: './policy-search.component.html',
+  styleUrl: './policy-search.component.scss',
 })
 export class PolicySearchComponent {
   private readonly reference = inject(ReferenceApi);
