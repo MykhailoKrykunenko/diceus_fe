@@ -5,7 +5,7 @@ import {
   ConfirmDialogComponent,
   ConfirmDialogData,
   ConfirmDialogResult,
-} from './confirm-dialog.component';
+} from './confirm-dialog/confirm-dialog.component';
 
 @Injectable({ providedIn: 'root' })
 export class DialogsService {

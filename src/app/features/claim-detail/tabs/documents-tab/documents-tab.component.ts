@@ -21,7 +21,7 @@ import { ApiError, ClaimDocumentDto, DOCUMENT_TYPES, DocumentType } from '@core/
 import { NotificationService } from '@core/notifications';
 import { formatFileSize } from '@shared/domain';
 import { LabelPipe } from '@shared/ui';
-import { ClaimDetailStore } from '../claim-detail.store';
+import { ClaimDetailStore } from '../../claim-detail.store';
 
 /** Same rules as the backend (spec 13): PDF, JPEG, PNG, DOCX, XLSX, TXT, CSV up to 50 MB. */
 const ALLOWED_EXTENSIONS = ['.pdf', '.jpg', '.jpeg', '.png', '.docx', '.xlsx', '.txt', '.csv'];

@@ -9,7 +9,7 @@ import { NotificationService } from '@core/notifications';
 import { partyName } from '@shared/domain';
 import { createPartyForm, PartyFieldsComponent, toPartyInput } from '@shared/forms';
 import { DialogsService, LabelPipe } from '@shared/ui';
-import { ClaimDetailStore } from '../claim-detail.store';
+import { ClaimDetailStore } from '../../claim-detail.store';
 
 /** Tab 2: parties. The last active Claimant cannot be removed (BR-P-01). */
 @Component({

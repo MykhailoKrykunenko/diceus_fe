@@ -13,7 +13,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ApiError, ClaimStatusTransitionDto } from '@core/api';
 import { NotificationService } from '@core/notifications';
 import { enumLabel, LabelPipe } from '@shared/ui';
-import { ClaimDetailStore } from '../claim-detail.store';
+import { ClaimDetailStore } from '../../claim-detail.store';
 
 export interface StatusTransitionDialogData {
   store: ClaimDetailStore;

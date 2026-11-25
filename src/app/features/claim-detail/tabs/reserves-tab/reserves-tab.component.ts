@@ -12,8 +12,8 @@ import { AuthService } from '@core/auth';
 import { NotificationService } from '@core/notifications';
 import { canApproveAmount } from '@shared/domain';
 import { DialogsService, LabelPipe } from '@shared/ui';
-import { ClaimDetailStore } from '../claim-detail.store';
-import { AddReserveSheetComponent, AddReserveSheetData } from '../dialogs';
+import { ClaimDetailStore } from '../../claim-detail.store';
+import { AddReserveSheetComponent, AddReserveSheetData } from '../../dialogs';
 
 const done = { error: () => undefined };
 

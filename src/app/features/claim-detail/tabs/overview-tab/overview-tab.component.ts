@@ -18,7 +18,7 @@ import { PolicyDto, ValidationIssueDto } from '@core/api';
 import { NotificationService } from '@core/notifications';
 import { PolicySearchComponent } from '@shared/forms';
 import { DialogsService, LabelPipe } from '@shared/ui';
-import { ClaimDetailStore } from '../claim-detail.store';
+import { ClaimDetailStore } from '../../claim-detail.store';
 
 /** Tab 1: loss event, severity, estimate, validation issues, risk objects and editable notes. */
 @Component({

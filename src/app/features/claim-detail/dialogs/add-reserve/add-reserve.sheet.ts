@@ -22,7 +22,7 @@ import {
 import { NotificationService } from '@core/notifications';
 import { allowsNegative, CLAIM_RESERVE_CAP, thresholdInfo } from '@shared/domain';
 import { LabelPipe } from '@shared/ui';
-import { ClaimDetailStore } from '../claim-detail.store';
+import { ClaimDetailStore } from '../../claim-detail.store';
 
 export interface AddReserveSheetData {
   store: ClaimDetailStore;
