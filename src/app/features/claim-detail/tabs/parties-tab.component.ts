@@ -4,14 +4,11 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { ApiError } from '../../../core/api/api-error';
-import { ClaimPartyDto } from '../../../core/api/api.models';
-import { NotificationService } from '../../../core/notifications/notification.service';
-import { partyName } from '../../../shared/domain/labels';
-import { createPartyForm, toPartyInput } from '../../../shared/forms/party-form';
-import { PartyFieldsComponent } from '../../../shared/forms/party-fields.component';
-import { DialogsService } from '../../../shared/ui/dialogs.service';
-import { LabelPipe } from '../../../shared/ui/label.pipe';
+import { ApiError, ClaimPartyDto } from '@core/api';
+import { NotificationService } from '@core/notifications';
+import { partyName } from '@shared/domain';
+import { createPartyForm, PartyFieldsComponent, toPartyInput } from '@shared/forms';
+import { DialogsService, LabelPipe } from '@shared/ui';
 import { ClaimDetailStore } from '../claim-detail.store';
 
 /** Tab 2: parties. The last active Claimant cannot be removed (BR-P-01). */

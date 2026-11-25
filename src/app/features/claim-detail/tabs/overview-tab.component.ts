@@ -14,11 +14,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { PolicyDto, ValidationIssueDto } from '../../../core/api/api.models';
-import { NotificationService } from '../../../core/notifications/notification.service';
-import { PolicySearchComponent } from '../../../shared/forms/policy-search.component';
-import { DialogsService } from '../../../shared/ui/dialogs.service';
-import { LabelPipe } from '../../../shared/ui/label.pipe';
+import { PolicyDto, ValidationIssueDto } from '@core/api';
+import { NotificationService } from '@core/notifications';
+import { PolicySearchComponent } from '@shared/forms';
+import { DialogsService, LabelPipe } from '@shared/ui';
 import { ClaimDetailStore } from '../claim-detail.store';
 
 /** Tab 1: loss event, severity, estimate, validation issues, risk objects and editable notes. */

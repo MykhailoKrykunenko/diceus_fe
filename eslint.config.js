@@ -42,6 +42,22 @@ module.exports = defineConfig([
       '@typescript-eslint/consistent-type-imports': 'off',
       '@typescript-eslint/no-explicit-any': 'error',
       eqeqeq: ['error', 'always'],
+      // core/ and shared/ are used through their public index.ts: '@core/api', '@shared/ui', ...
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['@core/*/*', '@shared/*/*'],
+              message: 'Import from the folder index instead (e.g. @core/api, @shared/ui).',
+            },
+            {
+              regex: String.raw`^(\.\./)+(core|shared)/`,
+              message: 'Use the @core/... or @shared/... alias instead of a relative path.',
+            },
+          ],
+        },
+      ],
       'no-console': ['warn', { allow: ['warn', 'error'] }],
     },
   },

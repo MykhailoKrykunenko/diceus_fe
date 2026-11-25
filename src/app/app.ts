@@ -8,9 +8,9 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { AuthService } from './core/auth/auth.service';
-import { NotificationService } from './core/notifications/notification.service';
-import { LabelPipe } from './shared/ui/label.pipe';
+import { AuthService } from '@core/auth';
+import { NotificationService } from '@core/notifications';
+import { LabelPipe } from '@shared/ui';
 
 @Component({
   selector: 'app-root',

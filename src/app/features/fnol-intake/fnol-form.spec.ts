@@ -1,5 +1,5 @@
-import { PolicyDto } from '../../core/api/api.models';
-import { createPartyForm } from '../../shared/forms/party-form';
+import { PolicyDto } from '@core/api';
+import { createPartyForm } from '@shared/forms';
 import {
   createStep1,
   createStep2,

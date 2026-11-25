@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
-import { ClaimStatus } from '../../core/api/api.models';
-import { statusColorVar } from '../domain/labels';
+import { ClaimStatus } from '@core/api';
+import { statusColorVar } from '@shared/domain';
 import { enumLabel } from './label.pipe';
 
 /** Claim status badge with the colours of spec 11.1. */

@@ -15,10 +15,8 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { catchError, debounceTime, of } from 'rxjs';
-import { CLAIM_STATUSES, ClaimListItemDto, ClaimStatus } from '../../core/api/api.models';
-import { ReferenceApi } from '../../core/api/reference-api.service';
-import { LabelPipe } from '../../shared/ui/label.pipe';
-import { StatusChipComponent } from '../../shared/ui/status-chip.component';
+import { CLAIM_STATUSES, ClaimListItemDto, ClaimStatus, ReferenceApi } from '@core/api';
+import { LabelPipe, StatusChipComponent } from '@shared/ui';
 import { ClaimsFilters, ClaimsListStore, EMPTY_FILTERS, PAGE_SIZES } from './claims-list.store';
 
 /** Claims dashboard (spec 11.1). */

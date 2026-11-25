@@ -10,10 +10,9 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ApiError } from '../../../core/api/api-error';
-import { ClaimStatusTransitionDto } from '../../../core/api/api.models';
-import { NotificationService } from '../../../core/notifications/notification.service';
-import { enumLabel, LabelPipe } from '../../../shared/ui/label.pipe';
+import { ApiError, ClaimStatusTransitionDto } from '@core/api';
+import { NotificationService } from '@core/notifications';
+import { enumLabel, LabelPipe } from '@shared/ui';
 import { ClaimDetailStore } from '../claim-detail.store';
 
 export interface StatusTransitionDialogData {

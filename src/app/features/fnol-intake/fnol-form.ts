@@ -15,8 +15,8 @@ import {
   PolicyDto,
   ReserveComponentType,
   RiskObjectInput,
-} from '../../core/api/api.models';
-import { allowsNegative } from '../../shared/domain/reserve-authority';
+} from '@core/api';
+import { allowsNegative } from '@shared/domain';
 
 export const MIN_DESCRIPTION_LENGTH = 20;
 

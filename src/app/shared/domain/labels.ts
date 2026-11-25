@@ -1,4 +1,4 @@
-import { ClaimPartyDto, ClaimStatus, PartyInput } from '../../core/api/api.models';
+import { ClaimPartyDto, ClaimStatus, PartyInput } from '@core/api';
 
 /**
  * Fallback for values that have no entry in en.json:

@@ -2,7 +2,7 @@ import { HttpClient, HttpEvent, HttpParams } from '@angular/common/http';
 import { inject, Injectable, InjectionToken } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { catchError, Observable, throwError } from 'rxjs';
-import { NotificationService } from '../notifications/notification.service';
+import { NotificationService } from '@core/notifications';
 import { ApiError } from './api-error';
 
 /** Base URL of the API. Empty in development: the dev server proxies /api to the backend (proxy.conf.json). */

@@ -1,14 +1,8 @@
 import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { catchError, combineLatest, debounceTime, finalize, of, switchMap, tap } from 'rxjs';
-import {
-  ClaimListItemDto,
-  ClaimStatus,
-  ListClaimsParams,
-  PagedResult,
-} from '../../core/api/api.models';
-import { ClaimsApi } from '../../core/api/claims-api.service';
-import { AuthService } from '../../core/auth/auth.service';
+import { ClaimListItemDto, ClaimsApi, ClaimStatus, ListClaimsParams, PagedResult } from '@core/api';
+import { AuthService } from '@core/auth';
 
 export interface ClaimsFilters {
   statuses: ClaimStatus[];

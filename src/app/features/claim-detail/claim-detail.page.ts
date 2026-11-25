@@ -20,21 +20,19 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { ClaimStatusTransitionDto } from '../../core/api/api.models';
-import { AuthService } from '../../core/auth/auth.service';
-import { NotificationService } from '../../core/notifications/notification.service';
-import { LabelPipe } from '../../shared/ui/label.pipe';
-import { StatusChipComponent } from '../../shared/ui/status-chip.component';
+import { ClaimStatusTransitionDto } from '@core/api';
+import { AuthService } from '@core/auth';
+import { NotificationService } from '@core/notifications';
+import { LabelPipe, StatusChipComponent } from '@shared/ui';
 import { ClaimDetailStore } from './claim-detail.store';
+import { StatusTransitionDialogComponent, StatusTransitionDialogData } from './dialogs';
 import {
-  StatusTransitionDialogComponent,
-  StatusTransitionDialogData,
-} from './dialogs/status-transition.dialog';
-import { AuditTabComponent } from './tabs/audit-tab.component';
-import { DocumentsTabComponent } from './tabs/documents-tab.component';
-import { OverviewTabComponent } from './tabs/overview-tab.component';
-import { PartiesTabComponent } from './tabs/parties-tab.component';
-import { ReservesTabComponent } from './tabs/reserves-tab.component';
+  AuditTabComponent,
+  DocumentsTabComponent,
+  OverviewTabComponent,
+  PartiesTabComponent,
+  ReservesTabComponent,
+} from './tabs';
 
 export const DETAIL_TABS = ['overview', 'parties', 'reserves', 'documents', 'audit'] as const;
 export type DetailTab = (typeof DETAIL_TABS)[number];

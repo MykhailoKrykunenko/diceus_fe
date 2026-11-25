@@ -12,20 +12,16 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { map, startWith } from 'rxjs';
-import { ApiError } from '../../../core/api/api-error';
 import {
+  ApiError,
   RESERVE_COMPONENTS,
   RESERVE_TRANSACTION_TYPES,
   ReserveComponentType,
   ReserveTransactionType,
-} from '../../../core/api/api.models';
-import { NotificationService } from '../../../core/notifications/notification.service';
-import {
-  allowsNegative,
-  CLAIM_RESERVE_CAP,
-  thresholdInfo,
-} from '../../../shared/domain/reserve-authority';
-import { LabelPipe } from '../../../shared/ui/label.pipe';
+} from '@core/api';
+import { NotificationService } from '@core/notifications';
+import { allowsNegative, CLAIM_RESERVE_CAP, thresholdInfo } from '@shared/domain';
+import { LabelPipe } from '@shared/ui';
 import { ClaimDetailStore } from '../claim-detail.store';
 
 export interface AddReserveSheetData {

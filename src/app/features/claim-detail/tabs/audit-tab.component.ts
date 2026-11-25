@@ -7,9 +7,9 @@ import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { AuditEntryDto } from '../../../core/api/api.models';
-import { NotificationService } from '../../../core/notifications/notification.service';
-import { LabelPipe } from '../../../shared/ui/label.pipe';
+import { AuditEntryDto } from '@core/api';
+import { NotificationService } from '@core/notifications';
+import { LabelPipe } from '@shared/ui';
 import { ClaimDetailStore } from '../claim-detail.store';
 
 type EntityTab = 'parties' | 'reserves' | 'documents' | 'overview';

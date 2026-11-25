@@ -26,24 +26,25 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { Router } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { catchError, filter, map, merge, of, startWith } from 'rxjs';
-import { ApiError } from '../../core/api/api-error';
 import {
+  ApiError,
   ASSET_TYPES,
   CauseOfLossCodeDto,
   CLAIM_SEVERITIES,
+  ClaimsApi,
   PolicyDto,
+  ReferenceApi,
   RESERVE_COMPONENTS,
-} from '../../core/api/api.models';
-import { ClaimsApi } from '../../core/api/claims-api.service';
-import { ReferenceApi } from '../../core/api/reference-api.service';
-import { NotificationService } from '../../core/notifications/notification.service';
-import { partyName } from '../../shared/domain/labels';
-import { allowsNegative, thresholdInfo } from '../../shared/domain/reserve-authority';
-import { createPartyForm, toPartyInput } from '../../shared/forms/party-form';
-import { PartyFieldsComponent } from '../../shared/forms/party-fields.component';
-import { PolicySearchComponent } from '../../shared/forms/policy-search.component';
-import { DialogsService } from '../../shared/ui/dialogs.service';
-import { LabelPipe } from '../../shared/ui/label.pipe';
+} from '@core/api';
+import { NotificationService } from '@core/notifications';
+import { allowsNegative, partyName, thresholdInfo } from '@shared/domain';
+import {
+  createPartyForm,
+  PartyFieldsComponent,
+  PolicySearchComponent,
+  toPartyInput,
+} from '@shared/forms';
+import { DialogsService, LabelPipe } from '@shared/ui';
 import {
   createRiskObjectForm,
   createStep1,

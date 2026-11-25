@@ -1,9 +1,7 @@
 import { HttpBackend, HttpClient } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { catchError, finalize, map, Observable, of, shareReplay, tap, throwError } from 'rxjs';
-import { API_BASE_URL } from '../api/api-client.service';
-import { ApiError } from '../api/api-error';
-import { TokenResponse, UserDto, UserRole } from '../api/api.models';
+import { API_BASE_URL, ApiError, TokenResponse, UserDto, UserRole } from '@core/api';
 
 /** Hard-coded mock users (spec 11.4); they match the users seeded by the backend. */
 export interface MockUser {

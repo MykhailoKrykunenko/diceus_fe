@@ -60,6 +60,12 @@ src/app/
     claim-detail/   header with status transitions; tabs Overview / Parties / Reserves / Documents / Audit Log
 ```
 
+Every folder under `core/` and `shared/` has an `index.ts` that is its public API, and other folders import it
+through the path aliases `@core/*` and `@shared/*` (`import { ClaimsApi } from '@core/api'`). ESLint
+(`no-restricted-imports`) rejects deep imports such as `@core/api/claims-api.service` and relative paths into
+`core/` or `shared/`. Inside a feature, the `tabs/` and `dialogs/` folders of the claim detail page have their
+own `index.ts` as well; a feature is otherwise only reached through its lazy `*.routes.ts`.
+
 Components never call `HttpClient` directly: they go through the feature store or an API service.
 HTTP errors are reported once, at the service level (`ApiClient`): 422 validation errors are shown inline in
 forms (`notify: 'non-validation'`), everything else as a snackbar.

@@ -17,11 +17,10 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { ApiError } from '../../../core/api/api-error';
-import { ClaimDocumentDto, DOCUMENT_TYPES, DocumentType } from '../../../core/api/api.models';
-import { NotificationService } from '../../../core/notifications/notification.service';
-import { formatFileSize } from '../../../shared/domain/labels';
-import { LabelPipe } from '../../../shared/ui/label.pipe';
+import { ApiError, ClaimDocumentDto, DOCUMENT_TYPES, DocumentType } from '@core/api';
+import { NotificationService } from '@core/notifications';
+import { formatFileSize } from '@shared/domain';
+import { LabelPipe } from '@shared/ui';
 import { ClaimDetailStore } from '../claim-detail.store';
 
 /** Same rules as the backend (spec 13): PDF, JPEG, PNG, DOCX, XLSX, TXT, CSV up to 50 MB. */

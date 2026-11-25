@@ -1,6 +1,6 @@
 import { inject, Pipe, PipeTransform } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
-import { humanize } from '../domain/labels';
+import { humanize } from '@shared/domain';
 
 /**
  * Display label of a backend enum value or code, from the i18n file: `enums.{group}.{value}`.

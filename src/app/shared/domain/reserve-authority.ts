@@ -1,4 +1,4 @@
-import { ReserveComponentType, UserRole } from '../../core/api/api.models';
+import { ReserveComponentType, UserRole } from '@core/api';
 
 /** Authority thresholds (spec 6.3, BR-R-02). They apply to the amount of one transaction. */
 export const AUTO_APPROVAL_LIMIT = 10_000;

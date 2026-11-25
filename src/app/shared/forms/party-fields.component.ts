@@ -4,9 +4,9 @@ import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { PARTY_ROLES } from '../../core/api/api.models';
+import { PARTY_ROLES } from '@core/api';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LabelPipe } from '../ui/label.pipe';
+import { LabelPipe } from '@shared/ui';
 import { PartyForm } from './party-form';
 
 /** The fields of one party (role, Person/Company, names, contacts). Used by FNOL and the Parties tab. */

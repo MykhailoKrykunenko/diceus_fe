@@ -7,14 +7,13 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { RESERVE_COMPONENTS, ReserveTransactionDto } from '../../../core/api/api.models';
-import { AuthService } from '../../../core/auth/auth.service';
-import { NotificationService } from '../../../core/notifications/notification.service';
-import { canApproveAmount } from '../../../shared/domain/reserve-authority';
-import { DialogsService } from '../../../shared/ui/dialogs.service';
-import { LabelPipe } from '../../../shared/ui/label.pipe';
+import { RESERVE_COMPONENTS, ReserveTransactionDto } from '@core/api';
+import { AuthService } from '@core/auth';
+import { NotificationService } from '@core/notifications';
+import { canApproveAmount } from '@shared/domain';
+import { DialogsService, LabelPipe } from '@shared/ui';
 import { ClaimDetailStore } from '../claim-detail.store';
-import { AddReserveSheetComponent, AddReserveSheetData } from '../dialogs/add-reserve.sheet';
+import { AddReserveSheetComponent, AddReserveSheetData } from '../dialogs';
 
 const done = { error: () => undefined };
 

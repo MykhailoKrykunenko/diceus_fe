@@ -18,7 +18,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LabelPipe } from '../ui/label.pipe';
+import { LabelPipe } from '@shared/ui';
 import {
   catchError,
   debounceTime,
@@ -29,8 +29,7 @@ import {
   switchMap,
   tap,
 } from 'rxjs';
-import { PolicyDto } from '../../core/api/api.models';
-import { ReferenceApi } from '../../core/api/reference-api.service';
+import { PolicyDto, ReferenceApi } from '@core/api';
 
 /** Typeahead search over the simulated policies (by number or client name). */
 @Component({

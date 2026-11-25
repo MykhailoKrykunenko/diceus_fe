@@ -2,24 +2,24 @@ import { HttpEvent, HttpEventType } from '@angular/common/http';
 import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { catchError, filter, finalize, map, Observable, of, tap } from 'rxjs';
-import { ApiError } from '../../core/api/api-error';
 import {
+  ApiError,
   AuditEntryDto,
   ChangeStatusRequest,
   ClaimDetailDto,
   ClaimDocumentDto,
   ClaimReservesDto,
+  ClaimsApi,
   ClaimStatus,
   ClaimStatusTransitionDto,
   PagedResult,
   PartyInput,
+  ReferenceApi,
   ReserveSubmissionDto,
   SubmitReserveRequest,
   UploadDocumentInput,
-} from '../../core/api/api.models';
-import { ClaimsApi } from '../../core/api/claims-api.service';
-import { ReferenceApi } from '../../core/api/reference-api.service';
-import { AuthService } from '../../core/auth/auth.service';
+} from '@core/api';
+import { AuthService } from '@core/auth';
 
 /** How often and how long to re-read reserves while GL postings are still Pending (Hangfire runs async). */
 const POSTING_POLL_MS = 2500;

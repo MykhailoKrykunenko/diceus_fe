@@ -6,7 +6,7 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
-import { PartyInput, PartyRole, PartyType } from '../../core/api/api.models';
+import { PartyInput, PartyRole, PartyType } from '@core/api';
 
 export type PartyForm = FormGroup<{
   partyRole: FormControl<PartyRole>;

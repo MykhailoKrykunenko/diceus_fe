@@ -11,9 +11,8 @@ import { MatIconRegistry } from '@angular/material/icon';
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { routes } from './app.routes';
-import { authInterceptor } from './core/auth/auth.interceptor';
-import { provideI18n } from './core/i18n/i18n.providers';
-import { AuthService } from './core/auth/auth.service';
+import { authInterceptor, AuthService } from '@core/auth';
+import { provideI18n } from '@core/i18n';
 
 export const appConfig: ApplicationConfig = {
   providers: [
