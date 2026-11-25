@@ -503,13 +503,20 @@
         "uploadedAt": "Uploaded",
         "uploadedBy": "Uploaded by",
         "size": "Size"
-      }
+      },
+      "downloadStarted": "Downloading {{name}}…"
     },
     "audit": {
       "title": "Audit log",
       "readOnly": "Append-only; entries cannot be edited or deleted",
       "system": "System",
-      "empty": "No audit entries yet"
+      "empty": "No audit entries yet",
+      "expand": "Show full JSON",
+      "collapse": "Hide full JSON",
+      "copy": "Copy JSON",
+      "copied": "JSON copied to the clipboard.",
+      "before": "Before",
+      "after": "After"
     }
   }
 }

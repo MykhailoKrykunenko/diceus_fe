@@ -1,7 +1,11 @@
+.detail-shell {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
 .claim-header {
-  position: sticky;
-  top: 60px;
-  z-index: 5;
+  flex: none;
   background: var(--mat-sys-surface);
   border-bottom: 1px solid var(--mat-sys-outline-variant);
 }
@@ -78,7 +82,13 @@
 }
 
 .detail-page {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
   padding-top: 16px;
+  padding-bottom: 24px;
 }
 
 .created-banner {
@@ -87,6 +97,8 @@
 }
 
 .tabs {
+  flex: 1 1 auto;
+  min-height: 0;
   padding: 0;
   overflow: hidden;
 }

@@ -29,165 +29,171 @@
     <div class="loading-center"><mat-progress-spinner mode="indeterminate" diameter="40" /></div>
   }
 } @else {
-  <header class="claim-header">
-    <div class="header-inner">
-      <div class="title-block">
-        <a
-          mat-icon-button
-          routerLink="/claims"
-          [matTooltip]="'detail.backToList' | transloco"
-          class="back"
-        >
-          <mat-icon>arrow_back</mat-icon>
-        </a>
-        <div>
-          <div class="number-row">
-            <h1 class="mono">{{ claim.claimNumber }}</h1>
-            <button
-              mat-icon-button
-              (click)="copyNumber(claim.claimNumber)"
-              [matTooltip]="'detail.header.copy' | transloco"
-            >
-              <mat-icon>content_copy</mat-icon>
-            </button>
-            <app-status-chip [status]="claim.status" size="large" />
-            @if (claim.severity) {
-              <span class="pill severity" [attr.data-severity]="claim.severity">{{
-                claim.severity | label: 'ClaimSeverity'
-              }}</span>
-            }
-          </div>
-          <div class="facts">
-            <span>
-              <mat-icon inline>description</mat-icon>
-              @if (claim.policyNumber) {
-                <span class="mono">{{ claim.policyNumber }}</span> · {{ claim.clientName }}
-              } @else {
-                <span class="pill warning">{{ 'detail.header.noPolicy' | transloco }}</span>
+  <div class="detail-shell">
+    <header class="claim-header">
+      <div class="header-inner">
+        <div class="title-block">
+          <a
+            mat-icon-button
+            routerLink="/claims"
+            [matTooltip]="'detail.backToList' | transloco"
+            class="back"
+          >
+            <mat-icon>arrow_back</mat-icon>
+          </a>
+          <div>
+            <div class="number-row">
+              <h1 class="mono">{{ claim.claimNumber }}</h1>
+              <button
+                mat-icon-button
+                (click)="copyNumber(claim.claimNumber)"
+                [matTooltip]="'detail.header.copy' | transloco"
+              >
+                <mat-icon>content_copy</mat-icon>
+              </button>
+              <app-status-chip [status]="claim.status" size="large" />
+              @if (claim.severity) {
+                <span class="pill severity" [attr.data-severity]="claim.severity">{{
+                  claim.severity | label: 'ClaimSeverity'
+                }}</span>
               }
-            </span>
-            <span>
-              <mat-icon inline>event</mat-icon>
-              {{ claim.lossEvent.lossDate | date: 'medium' }}
-            </span>
-            <span>
-              <mat-icon inline>local_fire_department</mat-icon>
-              {{ claim.lossEvent.causeOfLossName }}
-            </span>
-            <span>
-              <mat-icon inline>person</mat-icon>
-              {{ 'detail.header.handler' | transloco }}:
-              {{ claim.assignedHandlerName ?? ('detail.header.unassigned' | transloco) }}
-            </span>
+            </div>
+            <div class="facts">
+              <span>
+                <mat-icon inline>description</mat-icon>
+                @if (claim.policyNumber) {
+                  <span class="mono">{{ claim.policyNumber }}</span> · {{ claim.clientName }}
+                } @else {
+                  <span class="pill warning">{{ 'detail.header.noPolicy' | transloco }}</span>
+                }
+              </span>
+              <span>
+                <mat-icon inline>event</mat-icon>
+                {{ claim.lossEvent.lossDate | date: 'medium' }}
+              </span>
+              <span>
+                <mat-icon inline>local_fire_department</mat-icon>
+                {{ claim.lossEvent.causeOfLossName }}
+              </span>
+              <span>
+                <mat-icon inline>person</mat-icon>
+                {{ 'detail.header.handler' | transloco }}:
+                {{ claim.assignedHandlerName ?? ('detail.header.unassigned' | transloco) }}
+              </span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="header-actions">
-        <button
-          mat-icon-button
-          (click)="store.refreshAll()"
-          [matTooltip]="'common.refresh' | transloco"
-          [disabled]="store.loading()"
-        >
-          <mat-icon>refresh</mat-icon>
-        </button>
-        @if (store.transitions().length) {
-          <button mat-flat-button [matMenuTriggerFor]="transitionMenu" [disabled]="store.busy()">
-            <mat-icon>swap_horiz</mat-icon>
-            {{ 'detail.header.changeStatus' | transloco }}
-            <mat-icon iconPositionEnd>expand_more</mat-icon>
+        <div class="header-actions">
+          <button
+            mat-icon-button
+            (click)="store.refreshAll()"
+            [matTooltip]="'common.refresh' | transloco"
+            [disabled]="store.loading()"
+          >
+            <mat-icon>refresh</mat-icon>
           </button>
-          <mat-menu #transitionMenu="matMenu" xPosition="before">
-            @for (t of store.transitions(); track t.toStatus) {
-              <button
-                mat-menu-item
-                (click)="startTransition(t)"
-                [disabled]="!store.roleAllows(t)"
-                [matTooltip]="
-                  store.roleAllows(t)
-                    ? (t.description ?? '')
-                    : ('detail.header.roleRequired'
-                      | transloco: { role: (t.requiredRole | label: 'UserRole') })
-                "
-                matTooltipPosition="left"
-              >
-                <mat-icon>arrow_right_alt</mat-icon>
-                <span>{{ t.toStatus | label: 'ClaimStatus' }}</span>
-              </button>
-            }
-          </mat-menu>
-        } @else {
-          <span class="muted">{{ 'detail.header.noTransitions' | transloco }}</span>
+          @if (store.transitions().length) {
+            <button mat-flat-button [matMenuTriggerFor]="transitionMenu" [disabled]="store.busy()">
+              <mat-icon>swap_horiz</mat-icon>
+              {{ 'detail.header.changeStatus' | transloco }}
+              <mat-icon iconPositionEnd>expand_more</mat-icon>
+            </button>
+            <mat-menu #transitionMenu="matMenu" xPosition="before">
+              @for (t of store.transitions(); track t.toStatus) {
+                <button
+                  mat-menu-item
+                  (click)="startTransition(t)"
+                  [disabled]="!store.roleAllows(t)"
+                  [matTooltip]="
+                    store.roleAllows(t)
+                      ? (t.description ?? '')
+                      : ('detail.header.roleRequired'
+                        | transloco: { role: (t.requiredRole | label: 'UserRole') })
+                  "
+                  matTooltipPosition="left"
+                >
+                  <mat-icon>arrow_right_alt</mat-icon>
+                  <span>{{ t.toStatus | label: 'ClaimStatus' }}</span>
+                </button>
+              }
+            </mat-menu>
+          } @else {
+            <span class="muted">{{ 'detail.header.noTransitions' | transloco }}</span>
+          }
+        </div>
+      </div>
+      <div class="progress-slot">
+        @if (store.loading() || store.busy()) {
+          <mat-progress-bar mode="indeterminate" />
         }
       </div>
-    </div>
-    <div class="progress-slot">
-      @if (store.loading() || store.busy()) {
-        <mat-progress-bar mode="indeterminate" />
+    </header>
+
+    <div class="page detail-page">
+      @if (createdClaimNumber(); as number) {
+        <div class="banner success created-banner">
+          <mat-icon>check_circle</mat-icon>
+          <span class="grow">{{
+            'detail.createdBanner' | transloco: { claimNumber: number }
+          }}</span>
+          <button
+            mat-icon-button
+            (click)="createdClaimNumber.set(null)"
+            [matTooltip]="'common.close' | transloco"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
       }
+
+      <mat-tab-group
+        class="card tabs fill-tabs"
+        [selectedIndex]="tabIndex()"
+        (selectedIndexChange)="selectTab($event)"
+        animationDuration="0ms"
+        mat-stretch-tabs="false"
+      >
+        <mat-tab [label]="'detail.tabs.overview' | transloco">
+          <app-overview-tab />
+        </mat-tab>
+        <mat-tab>
+          <ng-template mat-tab-label>
+            {{ 'detail.tabs.parties' | transloco }}
+            <span class="tab-count">{{ store.activeParties().length }}</span>
+          </ng-template>
+          <app-parties-tab />
+        </mat-tab>
+        <mat-tab>
+          <ng-template mat-tab-label>
+            {{ 'detail.tabs.reserves' | transloco }}
+            @if (store.hasPendingReserves()) {
+              <mat-icon
+                class="tab-alert"
+                [matTooltip]="'detail.reserves.pendingTooltip' | transloco"
+                >pending_actions</mat-icon
+              >
+            }
+          </ng-template>
+          <ng-template matTabContent>
+            <app-reserves-tab />
+          </ng-template>
+        </mat-tab>
+        <mat-tab>
+          <ng-template mat-tab-label>
+            {{ 'detail.tabs.documents' | transloco }}
+            <span class="tab-count">{{ claim.documents.length }}</span>
+          </ng-template>
+          <ng-template matTabContent>
+            <app-documents-tab />
+          </ng-template>
+        </mat-tab>
+        <mat-tab [label]="'detail.tabs.audit' | transloco">
+          <ng-template matTabContent>
+            <app-audit-tab (openEntity)="openTab($event)" />
+          </ng-template>
+        </mat-tab>
+      </mat-tab-group>
     </div>
-  </header>
-
-  <div class="page detail-page">
-    @if (createdClaimNumber(); as number) {
-      <div class="banner success created-banner">
-        <mat-icon>check_circle</mat-icon>
-        <span class="grow">{{ 'detail.createdBanner' | transloco: { claimNumber: number } }}</span>
-        <button
-          mat-icon-button
-          (click)="createdClaimNumber.set(null)"
-          [matTooltip]="'common.close' | transloco"
-        >
-          <mat-icon>close</mat-icon>
-        </button>
-      </div>
-    }
-
-    <mat-tab-group
-      class="card tabs"
-      [selectedIndex]="tabIndex()"
-      (selectedIndexChange)="selectTab($event)"
-      animationDuration="0ms"
-      mat-stretch-tabs="false"
-    >
-      <mat-tab [label]="'detail.tabs.overview' | transloco">
-        <app-overview-tab />
-      </mat-tab>
-      <mat-tab>
-        <ng-template mat-tab-label>
-          {{ 'detail.tabs.parties' | transloco }}
-          <span class="tab-count">{{ store.activeParties().length }}</span>
-        </ng-template>
-        <app-parties-tab />
-      </mat-tab>
-      <mat-tab>
-        <ng-template mat-tab-label>
-          {{ 'detail.tabs.reserves' | transloco }}
-          @if (store.hasPendingReserves()) {
-            <mat-icon class="tab-alert" [matTooltip]="'detail.reserves.pendingTooltip' | transloco"
-              >pending_actions</mat-icon
-            >
-          }
-        </ng-template>
-        <ng-template matTabContent>
-          <app-reserves-tab />
-        </ng-template>
-      </mat-tab>
-      <mat-tab>
-        <ng-template mat-tab-label>
-          {{ 'detail.tabs.documents' | transloco }}
-          <span class="tab-count">{{ claim.documents.length }}</span>
-        </ng-template>
-        <ng-template matTabContent>
-          <app-documents-tab />
-        </ng-template>
-      </mat-tab>
-      <mat-tab [label]="'detail.tabs.audit' | transloco">
-        <ng-template matTabContent>
-          <app-audit-tab (openEntity)="openTab($event)" />
-        </ng-template>
-      </mat-tab>
-    </mat-tab-group>
   </div>
 }

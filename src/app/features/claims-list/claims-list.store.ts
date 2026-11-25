@@ -42,7 +42,7 @@ export class ClaimsListStore {
   readonly pageIndex = signal(0);
   readonly pageSize = signal(25);
   readonly result = signal<PagedResult<ClaimListItemDto> | null>(null);
-  readonly loading = signal(false);
+  readonly loading = signal(true);
   readonly failed = signal(false);
   private readonly reloadTick = signal(0);
 

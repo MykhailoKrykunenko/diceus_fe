@@ -307,27 +307,25 @@ export class DocumentsTabComponent {
       });
   }
 
-  /** Gets a fresh link (SAS, TTL 1 h) and opens it in a new tab. The tab is opened first to avoid popup blockers. */
+  /**
+   * Gets a fresh short-lived link (SAS, TTL 1 h) and saves the file without leaving the page or opening a tab.
+   * The bytes come straight from storage via that link, never through the API.
+   */
   protected download(doc: ClaimDocumentDto): void {
-    const tab = window.open('', '_blank');
     this.downloading.set(doc.id);
     this.store.downloadUrl(doc.id).subscribe({
       next: (url) => {
-        this.downloading.set(null);
-        if (url && tab) {
-          tab.opener = null;
-          tab.location.href = url;
-        } else if (url) {
-          window.open(url, '_blank', 'noopener');
-        } else {
-          tab?.close();
+        if (!url) {
+          this.downloading.set(null);
           this.notifications.error(this.transloco.translate('detail.documents.noLink'));
+          return;
         }
+        this.notifications.info(
+          this.transloco.translate('detail.documents.downloadStarted', { name: doc.documentName }),
+        );
+        void saveFromUrl(url, doc.documentName).finally(() => this.downloading.set(null));
       },
-      error: () => {
-        this.downloading.set(null);
-        tab?.close();
-      },
+      error: () => this.downloading.set(null),
     });
   }
 
@@ -336,5 +334,33 @@ export class DocumentsTabComponent {
     if (doc.contentType === 'application/pdf') return 'picture_as_pdf';
     if (doc.contentType.includes('sheet') || doc.contentType === 'text/csv') return 'table_chart';
     return 'description';
+  }
+}
+
+/**
+ * Saves a file from a (cross-origin) link. Fetching it as a blob lets the `download` attribute work and keeps
+ * images/PDFs from replacing the page; if storage does not allow CORS, a plain link click is the fallback
+ * (the local provider and SAS links with an attachment disposition then still download in place).
+ */
+async function saveFromUrl(url: string, fileName: string): Promise<void> {
+  const link = document.createElement('a');
+  link.download = fileName;
+  link.rel = 'noopener';
+  let objectUrl: string | null = null;
+  try {
+    const response = await fetch(url, { credentials: 'omit' });
+    if (!response.ok) {
+      throw new Error(String(response.status));
+    }
+    objectUrl = URL.createObjectURL(await response.blob());
+    link.href = objectUrl;
+  } catch {
+    link.href = url;
+  }
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  if (objectUrl) {
+    setTimeout(() => URL.revokeObjectURL(objectUrl!), 10_000);
   }
 }

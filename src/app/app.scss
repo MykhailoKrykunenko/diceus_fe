@@ -1,6 +1,7 @@
 @use '@angular/material' as mat;
 
 .app-toolbar {
+  flex: none;
   // mat-toolbar re-colours its buttons with its own text token, so both are set to white on navy.
   @include mat.toolbar-overrides(
     (
@@ -18,8 +19,7 @@
       outlined-outline-color: color-mix(in srgb, var(--mat-sys-on-primary) 60%, transparent),
     )
   );
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 10;
   gap: 16px;
   height: 60px;
@@ -109,7 +109,5 @@
 }
 
 .switch-progress {
-  position: sticky;
-  top: 60px;
-  z-index: 10;
+  flex: none;
 }
