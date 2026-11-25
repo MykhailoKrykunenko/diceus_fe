@@ -146,12 +146,13 @@ type EntityTab = 'parties' | 'reserves' | 'documents' | 'overview';
     </div>
   `,
   styles: `
-    // Fills the tab body: the list scrolls, the header and the paginator stay visible.
+    /* Fills the tab body: the list scrolls, the header and the paginator stay visible. */
     :host {
       display: flex;
       flex-direction: column;
       height: 100%;
     }
+
     .tab {
       flex: 1 1 auto;
       min-height: 0;
@@ -159,10 +160,12 @@ type EntityTab = 'parties' | 'reserves' | 'documents' | 'overview';
       flex-direction: column;
       padding: 20px 20px 0;
     }
+
     mat-paginator {
       flex: none;
       border-top: 1px solid var(--mat-sys-outline-variant);
     }
+
     .toolbar {
       display: flex;
       justify-content: space-between;
@@ -173,15 +176,18 @@ type EntityTab = 'parties' | 'reserves' | 'documents' | 'overview';
         font: var(--mat-sys-title-medium);
       }
     }
+
     .lock-note {
       display: inline-flex;
       align-items: center;
       gap: 4px;
     }
+
     .progress-slot {
       height: 4px;
       margin: 8px 0;
     }
+
     .timeline {
       list-style: none;
       margin: 0;
@@ -195,11 +201,13 @@ type EntityTab = 'parties' | 'reserves' | 'documents' | 'overview';
         border-bottom: 1px solid var(--mat-sys-outline-variant);
       }
     }
+
     .time {
       color: var(--color-muted);
       font: var(--mat-sys-body-small);
       padding-top: 3px;
     }
+
     .dot {
       width: 10px;
       height: 10px;
@@ -207,49 +215,60 @@ type EntityTab = 'parties' | 'reserves' | 'documents' | 'overview';
       margin-top: 6px;
       background: var(--mat-sys-outline);
     }
+
     [data-tone='success'] {
       --tone: var(--color-success);
       --tone-bg: var(--color-success-bg);
     }
+
     [data-tone='warning'] {
       --tone: var(--color-warning);
       --tone-bg: var(--color-warning-bg);
     }
+
     [data-tone='danger'] {
       --tone: var(--color-danger);
       --tone-bg: var(--color-danger-bg);
     }
+
     [data-tone='info'] {
       --tone: var(--color-info);
       --tone-bg: var(--color-info-bg);
     }
+
     .dot[data-tone] {
       background: var(--tone);
     }
+
     .pill.event[data-tone] {
       background: var(--tone-bg);
       color: var(--tone);
     }
+
     .head {
       display: flex;
       align-items: center;
       gap: 12px;
     }
+
     .user {
       display: inline-flex;
       align-items: center;
       gap: 4px;
       font: var(--mat-sys-body-small);
     }
+
     .description {
       margin-top: 4px;
     }
+
     .values {
       display: flex;
       align-items: center;
       gap: 6px;
       margin-top: 4px;
     }
+
     .json-line {
       max-width: 420px;
       overflow: hidden;
@@ -260,14 +279,17 @@ type EntityTab = 'parties' | 'reserves' | 'documents' | 'overview';
       font-size: 12px;
       background: var(--mat-sys-surface-container);
     }
+
     .arrow {
       font-size: 16px;
       width: 16px;
       height: 16px;
       color: var(--color-muted);
     }
+
     .small-button {
       --mat-icon-button-state-layer-size: 28px;
+
       width: 28px;
       height: 28px;
       padding: 2px;
@@ -278,6 +300,7 @@ type EntityTab = 'parties' | 'reserves' | 'documents' | 'overview';
         height: 18px;
       }
     }
+
     .json-full {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -291,21 +314,24 @@ type EntityTab = 'parties' | 'reserves' | 'documents' | 'overview';
         font-size: 12px;
         line-height: 1.5;
         white-space: pre-wrap;
-        word-break: break-word;
+        overflow-wrap: anywhere;
         background: var(--mat-sys-surface-container);
         max-height: 320px;
         overflow: auto;
       }
     }
+
     .json-label {
       font: var(--mat-sys-label-small);
       color: var(--color-muted);
       margin-bottom: 2px;
     }
+
     .entity {
       margin-top: 2px;
       margin-left: -12px;
     }
+
     .entity-text {
       font: var(--mat-sys-body-small);
     }

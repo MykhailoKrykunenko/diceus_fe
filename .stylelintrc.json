@@ -1,0 +1,35 @@
+{
+  "extends": ["stylelint-config-standard-scss"],
+  "ignoreFiles": [
+    "src/styles/_theme-colors.scss",
+    "dist/**",
+    ".angular/**",
+    "coverage/**",
+    "node_modules/**"
+  ],
+  "rules": {
+    "selector-type-no-unknown": [
+      true,
+      {
+        "ignore": ["custom-elements"],
+        "ignoreTypes": ["/^mat-/", "/^app-/", "router-outlet"]
+      }
+    ],
+    "selector-pseudo-element-no-unknown": [true, { "ignorePseudoElements": ["ng-deep"] }],
+    "selector-pseudo-class-no-unknown": [true, { "ignorePseudoClasses": ["host"] }],
+    "selector-class-pattern": null,
+    "custom-property-pattern": null,
+    "scss/dollar-variable-pattern": null,
+    "scss/at-mixin-pattern": null,
+    "no-descending-specificity": null
+  },
+  "overrides": [
+    {
+      "files": ["src/**/*.ts"],
+      "customSyntax": "postcss-angular",
+      "rules": {
+        "no-empty-source": null
+      }
+    }
+  ]
+}

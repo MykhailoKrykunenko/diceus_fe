@@ -6,6 +6,7 @@
 html {
   height: 100%;
   color-scheme: light;
+
   @include mat.theme(
     (
       color: (
@@ -28,7 +29,6 @@ html {
   --status-closed: #2e7d32;
   --status-reopened: #c98a00;
   --status-withdrawn: #3f4652;
-
   --color-success: #2e7d32;
   --color-success-bg: #e8f5e9;
   --color-warning: #9a6700;
@@ -199,14 +199,17 @@ app-root > main > :not(router-outlet) {
     background: var(--color-info-bg);
     color: var(--color-info);
   }
+
   &.success {
     background: var(--color-success-bg);
     color: var(--color-success);
   }
+
   &.warning {
     background: var(--color-warning-bg);
     color: var(--color-warning);
   }
+
   &.error {
     background: var(--color-danger-bg);
     color: var(--color-danger);
@@ -261,14 +264,17 @@ app-root > main > :not(router-outlet) {
     background: var(--color-success-bg);
     color: var(--color-success);
   }
+
   &.warning {
     background: var(--color-warning-bg);
     color: var(--color-warning);
   }
+
   &.danger {
     background: var(--color-danger-bg);
     color: var(--color-danger);
   }
+
   &.info {
     background: var(--color-info-bg);
     color: var(--color-info);
@@ -280,13 +286,16 @@ app-root > main > :not(router-outlet) {
   --mat-snack-bar-container-color: #1b5e20;
   --mat-snack-bar-button-color: #c8e6c9;
 }
+
 .snack-info {
   --mat-snack-bar-container-color: #1f3b57;
 }
+
 .snack-warning {
   --mat-snack-bar-container-color: #7a5200;
   --mat-snack-bar-button-color: #ffe4a3;
 }
+
 .snack-error {
   --mat-snack-bar-container-color: #8c1d18;
   --mat-snack-bar-button-color: #ffdad6;

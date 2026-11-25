@@ -88,9 +88,11 @@ import { ReferenceApi } from '../../core/api/reference-api.service';
       line-height: 1.3;
       padding: 4px 0;
     }
+
     .meta {
       font: var(--mat-sys-body-small);
     }
+
     mat-progress-spinner {
       margin-right: 12px;
     }

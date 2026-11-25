@@ -92,25 +92,31 @@ import { PartyForm } from './party-form';
       gap: 12px;
       align-items: flex-start;
     }
-    // One line from 1280px: name and contact fields share the remaining width.
+
+    /* One line from 1280px: name and contact fields share the remaining width. */
     mat-form-field {
       flex: 1 1 140px;
       min-width: 120px;
     }
+
     mat-form-field.role {
       flex: 0 0 150px;
     }
+
     mat-form-field.wide {
       flex: 2 1 280px;
     }
+
     .type-toggle {
       flex: none;
     }
+
     .type-toggle {
       margin-top: 4px;
       height: 40px;
       align-items: center;
     }
+
     .name-error {
       color: var(--mat-sys-error);
       font: var(--mat-sys-body-small);

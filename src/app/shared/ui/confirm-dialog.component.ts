@@ -84,6 +84,7 @@ export type ConfirmDialogResult = false | { reason: string };
     mat-dialog-content {
       min-width: 420px;
     }
+
     .danger {
       --mat-button-filled-container-color: var(--color-danger);
     }

@@ -2,6 +2,7 @@
 
 .app-toolbar {
   flex: none;
+
   // mat-toolbar re-colours its buttons with its own text token, so both are set to white on navy.
   @include mat.toolbar-overrides(
     (
@@ -9,6 +10,7 @@
       container-text-color: var(--mat-sys-on-primary),
     )
   );
+
   // White text on the navy bar (text/outlined buttons default to the primary colour, which is invisible here).
   @include mat.button-overrides(
     (
@@ -19,6 +21,7 @@
       outlined-outline-color: color-mix(in srgb, var(--mat-sys-on-primary) 60%, transparent),
     )
   );
+
   position: relative;
   z-index: 10;
   gap: 16px;

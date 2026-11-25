@@ -158,6 +158,7 @@ interface CheckItem {
       margin: 16px 0 6px;
       font: var(--mat-sys-title-small);
     }
+
     .checklist {
       list-style: none;
       padding: 0;
@@ -169,19 +170,24 @@ interface CheckItem {
         align-items: flex-start;
         padding: 4px 0;
       }
+
       .ok mat-icon {
         color: var(--color-success);
       }
+
       .warn mat-icon {
         color: var(--color-warning);
       }
+
       .fail mat-icon {
         color: var(--color-danger);
       }
     }
+
     .reason {
       margin-top: 12px;
     }
+
     .spinner {
       display: inline-block;
       margin-right: 8px;

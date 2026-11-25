@@ -174,30 +174,36 @@ const MAX_FILE_BYTES = 50 * 1024 * 1024;
       flex-direction: column;
       gap: 20px;
     }
+
     h3 {
       margin: 0 0 12px;
       font: var(--mat-sys-title-medium);
     }
+
     .upload {
       border: 1px dashed var(--mat-sys-outline);
       border-radius: 12px;
       padding: 16px;
     }
+
     .upload-row {
       display: flex;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
     }
+
     .file-name {
       display: flex;
       align-items: baseline;
       gap: 6px;
       min-width: 200px;
     }
+
     .type-field {
       width: 200px;
     }
+
     .progress {
       display: flex;
       align-items: center;
@@ -208,12 +214,15 @@ const MAX_FILE_BYTES = 50 * 1024 * 1024;
         flex: 1;
       }
     }
+
     .progress-slot {
       height: 4px;
     }
+
     table {
       width: 100%;
     }
+
     .doc-name {
       display: flex;
       align-items: center;
@@ -223,10 +232,12 @@ const MAX_FILE_BYTES = 50 * 1024 * 1024;
         color: var(--mat-sys-primary);
       }
     }
+
     .num {
       text-align: right;
       white-space: nowrap;
     }
+
     .small {
       font: var(--mat-sys-body-small);
     }

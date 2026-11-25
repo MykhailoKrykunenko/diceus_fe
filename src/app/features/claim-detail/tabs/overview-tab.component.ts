@@ -211,28 +211,34 @@ import { ClaimDetailStore } from '../claim-detail.store';
       gap: 20px;
       padding: 20px;
     }
+
     .side {
       display: flex;
       flex-direction: column;
       gap: 20px;
     }
+
     .panel h3 {
       margin: 0 0 12px;
       font: var(--mat-sys-title-medium);
     }
+
     .panel h4 {
       margin: 16px 0 4px;
       font: var(--mat-sys-title-small);
     }
+
     dl {
       display: grid;
       grid-template-columns: 170px 1fr;
       gap: 8px 12px;
       margin: 0;
     }
+
     dt {
       color: var(--color-muted);
     }
+
     dd {
       margin: 0;
       display: flex;
@@ -240,10 +246,12 @@ import { ClaimDetailStore } from '../claim-detail.store';
       gap: 8px;
       flex-wrap: wrap;
     }
+
     .description {
       white-space: pre-wrap;
       margin: 0;
     }
+
     .issue,
     .risk {
       display: flex;
@@ -256,19 +264,24 @@ import { ClaimDetailStore } from '../claim-detail.store';
         border-bottom: none;
       }
     }
+
     .issue[data-status='Resolved'],
     .issue[data-status='Acknowledged'] {
       opacity: 0.65;
     }
+
     mat-icon.critical {
       color: var(--color-danger);
     }
+
     mat-icon.warning {
       color: var(--color-warning);
     }
+
     .small {
       font: var(--mat-sys-body-small);
     }
+
     .link-row {
       display: flex;
       align-items: center;
@@ -276,6 +289,7 @@ import { ClaimDetailStore } from '../claim-detail.store';
       gap: 12px;
       margin-top: 8px;
     }
+
     .notes-actions {
       display: flex;
       justify-content: flex-end;

@@ -167,6 +167,7 @@ export interface AddReserveSheetData {
       display: flex;
       flex-direction: column;
     }
+
     header {
       display: flex;
       justify-content: space-between;
@@ -179,26 +180,30 @@ export interface AddReserveSheetData {
         font: var(--mat-sys-title-large);
       }
     }
+
     .body {
       flex: 1;
-      overflow-x: hidden;
-      overflow-y: auto;
+      overflow: hidden auto;
       padding: 20px 24px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
+
     .label {
       font: var(--mat-sys-label-large);
       color: var(--color-muted);
     }
+
     .types mat-button-toggle {
       flex: 1;
     }
+
     .hint {
       font: var(--mat-sys-body-small);
       margin-top: -6px;
     }
+
     .actions {
       display: flex;
       justify-content: flex-end;
@@ -206,6 +211,7 @@ export interface AddReserveSheetData {
       margin-top: auto;
       padding-top: 12px;
     }
+
     .spinner {
       display: inline-block;
       margin-right: 8px;

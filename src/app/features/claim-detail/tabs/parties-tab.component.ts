@@ -141,6 +141,7 @@ import { ClaimDetailStore } from '../claim-detail.store';
     .tab {
       padding: 20px;
     }
+
     .toolbar {
       display: flex;
       justify-content: space-between;
@@ -152,17 +153,21 @@ import { ClaimDetailStore } from '../claim-detail.store';
         font: var(--mat-sys-title-medium);
       }
     }
+
     table {
       width: 100%;
     }
+
     .name {
       display: flex;
       align-items: center;
       gap: 8px;
+
       mat-icon {
         color: var(--mat-sys-primary);
       }
     }
+
     a {
       color: var(--mat-sys-primary);
       text-decoration: none;
@@ -171,12 +176,15 @@ import { ClaimDetailStore } from '../claim-detail.store';
         text-decoration: underline;
       }
     }
+
     tr.inactive {
       opacity: 0.55;
     }
+
     .actions {
       text-align: right;
     }
+
     .draft-row {
       margin-bottom: 16px;
     }

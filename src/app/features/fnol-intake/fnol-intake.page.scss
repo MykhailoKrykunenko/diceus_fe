@@ -62,6 +62,7 @@ section h3 {
   .policy-number {
     font: var(--mat-sys-title-medium);
   }
+
   .policy-client {
     flex: 1;
   }
@@ -77,18 +78,23 @@ section h3 {
 .date-field {
   width: 190px;
 }
+
 .time-field {
   width: 150px;
 }
+
 .severity-field {
   width: 170px;
 }
+
 .amount-field {
   width: 260px;
 }
+
 .police-field {
   width: 240px;
 }
+
 .component-field {
   width: 240px;
 }
@@ -109,6 +115,7 @@ section h3 {
 .asset-type {
   width: 170px;
 }
+
 .asset-ref {
   width: 240px;
 }
@@ -164,11 +171,13 @@ section h3 {
     font: var(--mat-sys-label-large);
     vertical-align: top;
   }
+
   th,
   td {
     padding: 8px 12px;
     border-bottom: 1px solid var(--mat-sys-outline-variant);
   }
+
   .pre {
     white-space: pre-wrap;
   }
