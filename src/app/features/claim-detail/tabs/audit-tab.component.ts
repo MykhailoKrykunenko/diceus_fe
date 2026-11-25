@@ -31,7 +31,7 @@ type EntityTab = 'parties' | 'reserves' | 'documents' | 'overview';
     <div class="tab">
       <div class="toolbar">
         <h3>{{ 'detail.audit.title' | transloco }}</h3>
-        <span class="muted"
+        <span class="muted lock-note"
           ><mat-icon inline>lock</mat-icon> {{ 'detail.audit.readOnly' | transloco }}</span
         >
       </div>
@@ -115,6 +115,11 @@ type EntityTab = 'parties' | 'reserves' | 'documents' | 'overview';
         margin: 0;
         font: var(--mat-sys-title-medium);
       }
+    }
+    .lock-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
     .progress-slot {
       height: 4px;

@@ -43,7 +43,6 @@ html {
 body {
   margin: 0;
   height: 100%;
-  min-width: 1280px;
   background-color: var(--mat-sys-surface-container-lowest);
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
@@ -130,7 +129,7 @@ body {
 .banner {
   display: flex;
   gap: 10px;
-  align-items: flex-start;
+  align-items: center;
   border-radius: 8px;
   padding: 10px 14px;
   margin: 8px 0;
@@ -161,6 +160,38 @@ body {
     background: var(--color-danger-bg);
     color: var(--color-danger);
   }
+}
+
+// Icons inside a line of text (`<mat-icon inline>`) sit on the text's centre line.
+.mat-icon.mat-icon-inline {
+  vertical-align: -0.15em;
+  flex: none;
+}
+
+// A title followed by chips/badges, e.g. "Laptop  [Vehicle] [Primary]".
+.title-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+// Inline "add" row (FNOL parties / risk objects, Parties tab).
+.draft-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px dashed var(--mat-sys-outline);
+  border-radius: 10px;
+  padding: 16px;
+  background: var(--mat-sys-surface-container-lowest);
+}
+
+.draft-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
 }
 
 // ---------------------------------------------------------------- generic pill badge

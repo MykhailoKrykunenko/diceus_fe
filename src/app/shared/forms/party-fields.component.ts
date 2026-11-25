@@ -25,7 +25,7 @@ import { PartyForm } from './party-form';
   template: `
     @let f = form();
     <div class="fields" [formGroup]="f">
-      <mat-form-field>
+      <mat-form-field class="role">
         <mat-label>{{ 'party.role' | transloco }}</mat-label>
         <mat-select formControlName="partyRole">
           @for (role of roles; track role) {
@@ -89,14 +89,22 @@ import { PartyForm } from './party-form';
     .fields {
       display: flex;
       flex-wrap: wrap;
-      gap: 0 12px;
+      gap: 12px;
       align-items: flex-start;
     }
+    // One line from 1280px: name and contact fields share the remaining width.
     mat-form-field {
-      width: 180px;
+      flex: 1 1 140px;
+      min-width: 120px;
+    }
+    mat-form-field.role {
+      flex: 0 0 150px;
     }
     mat-form-field.wide {
-      width: 372px;
+      flex: 2 1 280px;
+    }
+    .type-toggle {
+      flex: none;
     }
     .type-toggle {
       margin-top: 4px;
@@ -106,7 +114,7 @@ import { PartyForm } from './party-form';
     .name-error {
       color: var(--mat-sys-error);
       font: var(--mat-sys-body-small);
-      margin: -12px 0 8px;
+      margin-top: 4px;
     }
   `,
 })

@@ -190,6 +190,9 @@ const MAX_FILE_BYTES = 50 * 1024 * 1024;
       flex-wrap: wrap;
     }
     .file-name {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
       min-width: 200px;
     }
     .type-field {

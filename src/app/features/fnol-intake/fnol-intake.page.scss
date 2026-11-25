@@ -106,21 +106,6 @@ section h3 {
   color: var(--color-success);
 }
 
-.draft-row {
-  border: 1px dashed var(--mat-sys-outline);
-  border-radius: 10px;
-  padding: 16px 16px 8px;
-  margin: 8px 0 12px;
-  background: var(--mat-sys-surface-container-lowest);
-}
-
-.draft-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  padding-bottom: 8px;
-}
-
 .asset-type {
   width: 170px;
 }

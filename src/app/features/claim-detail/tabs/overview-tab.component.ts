@@ -163,7 +163,7 @@ import { ClaimDetailStore } from '../claim-detail.store';
           <div class="risk">
             <mat-icon>inventory_2</mat-icon>
             <div>
-              <div>
+              <div class="title-line">
                 <strong>{{ o.assetDescription }}</strong>
                 <span class="pill">{{ o.assetType | label: 'AssetType' }}</span>
                 @if (o.isPrimary) {
@@ -247,8 +247,8 @@ import { ClaimDetailStore } from '../claim-detail.store';
     .issue,
     .risk {
       display: flex;
-      gap: 10px;
-      align-items: flex-start;
+      gap: 12px;
+      align-items: center;
       padding: 8px 0;
       border-bottom: 1px solid var(--mat-sys-outline-variant);
 

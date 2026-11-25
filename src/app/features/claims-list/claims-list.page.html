@@ -2,7 +2,13 @@
   <header class="page-header">
     <div>
       <h1>{{ 'claimsList.title' | transloco }}</h1>
-      <div class="muted">{{ 'claimsList.total' | transloco: { count: store.totalCount() } }}</div>
+      <div class="muted">
+        @if (store.loaded()) {
+          {{ 'claimsList.total' | transloco: { count: store.totalCount() } }}
+        } @else {
+          {{ 'common.loading' | transloco }}
+        }
+      </div>
     </div>
     <a mat-flat-button routerLink="/claims/new">
       <mat-icon>add</mat-icon>
@@ -19,7 +25,7 @@
 
     <mat-form-field class="status">
       <mat-label>{{ 'claimsList.filters.status' | transloco }}</mat-label>
-      <mat-select formControlName="statuses" multiple>
+      <mat-select formControlName="statuses" multiple [panelWidth]="null">
         @for (s of statuses; track s) {
           <mat-option [value]="s">{{ s | label: 'ClaimStatus' }}</mat-option>
         }
@@ -61,14 +67,14 @@
     </mat-form-field>
 
     <button
-      mat-button
+      mat-icon-button
       type="button"
       [disabled]="!store.hasFilters()"
       (click)="clearFilters()"
       [matTooltip]="'claimsList.filters.clear' | transloco"
+      [attr.aria-label]="'claimsList.filters.clear' | transloco"
     >
       <mat-icon>filter_alt_off</mat-icon>
-      {{ 'claimsList.filters.clear' | transloco }}
     </button>
   </form>
 
@@ -143,7 +149,7 @@
       ></tr>
     </table>
 
-    @if (!store.loading() && store.items().length === 0) {
+    @if (!store.loading() && store.loaded() && store.items().length === 0) {
       <div class="empty-state">
         @if (store.failed()) {
           <mat-icon>cloud_off</mat-icon>

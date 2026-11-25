@@ -46,6 +46,8 @@ export class ClaimsListStore {
   readonly failed = signal(false);
   private readonly reloadTick = signal(0);
 
+  /** First response (or failure) received: before that the empty state must not flash. */
+  readonly loaded = computed(() => this.result() !== null || this.failed());
   readonly items = computed(() => this.result()?.items ?? []);
   readonly totalCount = computed(() => this.result()?.totalCount ?? 0);
   readonly hasFilters = computed(() => {

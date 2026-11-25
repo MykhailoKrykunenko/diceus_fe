@@ -186,7 +186,7 @@
   },
   "claimsList": {
     "title": "Claims",
-    "total": "{{count}} claims in total",
+    "total": "Total claims: {{count}}",
     "logNewClaim": "Log New Claim",
     "filters": {
       "search": "Claim number, client or policy",
