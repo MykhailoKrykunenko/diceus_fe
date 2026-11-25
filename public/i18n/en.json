@@ -264,7 +264,9 @@
       "location": "Loss location",
       "estimatedAmount": "Estimated loss amount",
       "amountMin": "The amount cannot be negative.",
-      "policeReport": "Police report number"
+      "policeReport": "Police report number",
+      "lossDateInvalid": "Enter a valid loss date.",
+      "fixFields": "Some fields are not valid yet."
     },
     "step2": {
       "label": "Parties & risk objects",
@@ -297,8 +299,7 @@
       "amountPositive": "Reserve amount must be greater than zero.",
       "summary": "Summary",
       "warningsTitle": "The claim will be created with these warnings:",
-      "create": "Create Claim",
-      "createDisabled": "Complete steps 1 and 2 first."
+      "create": "Create Claim"
     },
     "summary": {
       "policy": "Policy",

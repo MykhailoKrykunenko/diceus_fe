@@ -3,6 +3,7 @@ import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   effect,
   inject,
   input,
@@ -17,7 +18,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { ClaimStatusTransitionDto } from '../../core/api/api.models';
 import { AuthService } from '../../core/auth/auth.service';
@@ -76,7 +77,13 @@ export class ClaimDetailPage {
   /** Route parameter :id (component input binding). */
   readonly id = input.required<string>();
 
-  protected readonly tabIndex = signal(0);
+  /** Query parameter ?tab=parties|reserves|documents|audit, so a tab can be linked and opened directly. */
+  readonly tab = input<string | undefined>();
+  protected readonly tabIndex = computed(() =>
+    Math.max(0, DETAIL_TABS.indexOf((this.tab() ?? 'overview') as DetailTab)),
+  );
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   /** Set when we arrive straight from FNOL (router state). */
   protected readonly createdClaimNumber = signal<string | null>(
     (inject(Router).currentNavigation()?.extras.state?.['createdClaimNumber'] as
@@ -109,8 +116,20 @@ export class ClaimDetailPage {
     }
   }
 
+  /** Selecting a tab updates the URL (each tab is its own history entry). */
   protected openTab(tab: DetailTab): void {
-    this.tabIndex.set(DETAIL_TABS.indexOf(tab));
+    if (tab === (this.tab() ?? 'overview')) {
+      return;
+    }
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { tab: tab === 'overview' ? null : tab },
+      queryParamsHandling: 'merge',
+    });
+  }
+
+  protected selectTab(index: number): void {
+    this.openTab(DETAIL_TABS[index] ?? 'overview');
   }
 
   protected startTransition(transition: ClaimStatusTransitionDto): void {

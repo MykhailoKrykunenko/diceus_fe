@@ -9,8 +9,19 @@
   padding-top: 8px;
 }
 
+// Vertical rhythm between rows of fields (form fields use dynamic subscripts, so they bring no margin).
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  > .row {
+    gap: 16px;
+  }
+}
+
 section h3 {
-  margin: 0 0 12px;
+  margin: 0;
   font: var(--mat-sys-title-medium);
 }
 
@@ -18,7 +29,6 @@ section h3 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
 
   h3 {
     margin: 0;
@@ -74,10 +84,10 @@ section h3 {
   width: 170px;
 }
 .amount-field {
-  width: 200px;
+  width: 260px;
 }
 .police-field {
-  width: 220px;
+  width: 240px;
 }
 .component-field {
   width: 240px;

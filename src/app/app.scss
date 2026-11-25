@@ -1,4 +1,23 @@
+@use '@angular/material' as mat;
+
 .app-toolbar {
+  // mat-toolbar re-colours its buttons with its own text token, so both are set to white on navy.
+  @include mat.toolbar-overrides(
+    (
+      container-background-color: var(--mat-sys-primary),
+      container-text-color: var(--mat-sys-on-primary),
+    )
+  );
+  // White text on the navy bar (text/outlined buttons default to the primary colour, which is invisible here).
+  @include mat.button-overrides(
+    (
+      text-label-text-color: var(--mat-sys-on-primary),
+      text-state-layer-color: var(--mat-sys-on-primary),
+      text-ripple-color: color-mix(in srgb, var(--mat-sys-on-primary) 20%, transparent),
+      outlined-label-text-color: var(--mat-sys-on-primary),
+      outlined-outline-color: color-mix(in srgb, var(--mat-sys-on-primary) 60%, transparent),
+    )
+  );
   position: sticky;
   top: 0;
   z-index: 10;
@@ -6,7 +25,6 @@
   height: 60px;
   background: var(--mat-sys-primary);
   color: var(--mat-sys-on-primary);
-  --mat-button-text-label-text-color: var(--mat-sys-on-primary);
 }
 
 .brand {
@@ -19,17 +37,33 @@
   margin-right: 16px;
 }
 
+.nav {
+  display: flex;
+  gap: 4px;
+}
+
 .nav a {
-  opacity: 0.85;
+  opacity: 0.8;
+  font-weight: 500;
+
+  &:hover {
+    opacity: 1;
+  }
 
   &.active {
     opacity: 1;
-    background: color-mix(in srgb, var(--mat-sys-on-primary) 14%, transparent);
+    background: color-mix(in srgb, var(--mat-sys-on-primary) 18%, transparent);
   }
 }
 
 .user-button {
   height: 48px;
+}
+
+.user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .avatar {
@@ -38,7 +72,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  margin-right: 10px;
+  flex: none;
   background: var(--mat-sys-tertiary-container);
   color: var(--mat-sys-on-tertiary-container);
   font: var(--mat-sys-title-small);

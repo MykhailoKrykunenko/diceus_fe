@@ -25,10 +25,12 @@
       [matMenuTriggerFor]="userMenu"
       [matTooltip]="'app.user.switchTooltip' | transloco"
     >
-      <span class="avatar">{{ user.displayName.charAt(0) }}</span>
-      <span class="user-text">
-        <span class="user-name">{{ user.displayName }}</span>
-        <span class="user-role">{{ user.role | label: 'UserRole' }}</span>
+      <span class="user-chip">
+        <span class="avatar">{{ user.displayName.charAt(0) }}</span>
+        <span class="user-text">
+          <span class="user-name">{{ user.displayName }}</span>
+          <span class="user-role">{{ user.role | label: 'UserRole' }}</span>
+        </span>
       </span>
       <mat-icon iconPositionEnd>expand_more</mat-icon>
     </button>

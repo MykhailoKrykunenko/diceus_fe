@@ -212,10 +212,12 @@
         </section>
 
         <div class="actions">
-          <button mat-flat-button matStepperNext type="button" (click)="step1.markAllAsTouched()">
-            {{ 'common.next' | transloco }}
-            <mat-icon iconPositionEnd>arrow_forward</mat-icon>
-          </button>
+          <span [matTooltip]="step1Blocker() ?? ''" matTooltipPosition="above">
+            <button mat-flat-button matStepperNext type="button" [disabled]="!!step1Blocker()">
+              {{ 'common.next' | transloco }}
+              <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+            </button>
+          </span>
         </div>
       </form>
     </mat-step>
@@ -383,10 +385,12 @@
           <button mat-button matStepperPrevious type="button">
             {{ 'common.back' | transloco }}
           </button>
-          <button mat-flat-button matStepperNext type="button">
-            {{ 'common.next' | transloco }}
-            <mat-icon iconPositionEnd>arrow_forward</mat-icon>
-          </button>
+          <span [matTooltip]="step2Blocker() ?? ''" matTooltipPosition="above">
+            <button mat-flat-button matStepperNext type="button" [disabled]="!!step2Blocker()">
+              {{ 'common.next' | transloco }}
+              <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+            </button>
+          </span>
         </div>
       </div>
     </mat-step>
@@ -554,20 +558,16 @@
           <button mat-button matStepperPrevious type="button" [disabled]="submitting()">
             {{ 'common.back' | transloco }}
           </button>
-          <button
-            mat-flat-button
-            type="button"
-            [disabled]="!canCreate()"
-            (click)="create()"
-            [matTooltip]="canCreate() ? '' : ('fnol.step3.createDisabled' | transloco)"
-          >
-            @if (submitting()) {
-              <mat-progress-spinner mode="indeterminate" diameter="18" class="button-spinner" />
-            } @else {
-              <mat-icon>check</mat-icon>
-            }
-            {{ 'fnol.step3.create' | transloco }}
-          </button>
+          <span [matTooltip]="createBlocker() ?? ''" matTooltipPosition="above">
+            <button mat-flat-button type="button" [disabled]="!canCreate()" (click)="create()">
+              @if (submitting()) {
+                <mat-progress-spinner mode="indeterminate" diameter="18" class="button-spinner" />
+              } @else {
+                <mat-icon>check</mat-icon>
+              }
+              {{ 'fnol.step3.create' | transloco }}
+            </button>
+          </span>
         </div>
       </div>
     </mat-step>

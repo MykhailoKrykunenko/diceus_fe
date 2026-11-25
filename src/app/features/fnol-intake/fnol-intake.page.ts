@@ -174,6 +174,31 @@ export class FnolIntakePage {
       this.formStatus().s1 && this.formStatus().s2 && this.formStatus().s3 && !this.submitting(),
   );
 
+  /** First reason the step cannot be left (tooltip on the disabled Next button); null when the step is valid. */
+  protected readonly step1Blocker = computed(() => {
+    this.formStatus();
+    return this.firstStep1Error();
+  });
+  protected readonly step2Blocker = computed(() => {
+    this.formStatus();
+    return this.step2.controls.parties.hasError('claimantRequired')
+      ? this.transloco.translate('fnol.step2.claimantRequired')
+      : null;
+  });
+  protected readonly createBlocker = computed(() => {
+    if (this.submitting()) {
+      return null;
+    }
+    const s3 = this.formStatus().s3
+      ? null
+      : this.transloco.translate(
+          this.step3.hasError('amountRequired')
+            ? 'detail.addReserve.amountRequired'
+            : 'fnol.step3.amountPositive',
+        );
+    return this.step1Blocker() ?? this.step2Blocker() ?? s3;
+  });
+
   /** Non-blocking warnings the backend will raise (spec 5.4); confirmed in a dialog before submit. */
   protected readonly warnings = computed(() => {
     const t = (key: string) => this.transloco.translate(key);
@@ -383,6 +408,25 @@ export class FnolIntakePage {
     const next = [...this.stepErrors()] as [string[], string[], string[]];
     next[step] = [];
     this.stepErrors.set(next);
+  }
+
+  private firstStep1Error(): string | null {
+    const t = (key: string, params?: Record<string, unknown>) =>
+      this.transloco.translate(key, params);
+    const c = this.step1.controls;
+    if (this.step1.hasError('policyRequired')) return t('fnol.step1.policyRequired');
+    if (c.lossDate.hasError('required')) return t('fnol.step1.lossDateRequired');
+    if (c.lossDate.hasError('future') || this.step1.hasError('lossFuture'))
+      return t('fnol.step1.lossDateFuture');
+    if (c.lossDate.invalid) return t('fnol.step1.lossDateInvalid');
+    if (c.causeOfLoss.hasError('required')) return t('fnol.step1.causeRequired');
+    if (c.causeOfLoss.hasError('notAnOption')) return t('fnol.step1.causeNotOption');
+    if (c.lossDescription.invalid)
+      return t('fnol.step1.descriptionMin', { min: this.minDescription });
+    if (c.estimatedLossAmount.invalid) return t('fnol.step1.amountMin');
+    const invalid = Object.values(c).find((control) => control.invalid);
+    if (invalid?.errors?.['server']) return invalid.errors['server'] as string;
+    return invalid ? t('fnol.step1.fixFields') : null;
   }
 
   protected contacts(...values: (string | null)[]): string {
