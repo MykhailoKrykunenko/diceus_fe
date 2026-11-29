@@ -15,18 +15,15 @@ The back end (`../diceus`) and the front end (this repository) deploy to the res
 
 - Azure subscription where you are Owner (the script assigns a role), Azure CLI (`az login` done).
 - GitHub CLI (`gh auth login` done) — optional; without it the script prints the values to add by hand.
-- Two GitHub repositories, e.g. `<owner>/diceus-claims` (back end) and `<owner>/diceus-claims-web` (front end).
+- Two GitHub repositories: `MykhailoKrykunenko/diceus_be` (back end, already pushed) and a front-end one,
+  below `MykhailoKrykunenko/diceus_fe` (create it if it does not exist; any name works).
 
-## 2. Push both repositories
+## 2. Push the front-end repository
 
 ```powershell
-cd D:\sites\diceus
-git remote add origin https://github.com/<owner>/diceus-claims.git
-git push -u origin main
-
 cd D:\sites\diceus-fe
 git branch -M main
-git remote add origin https://github.com/<owner>/diceus-claims-web.git
+git remote add origin https://github.com/MykhailoKrykunenko/diceus_fe.git
 git push -u origin main
 ```
 
@@ -38,7 +35,7 @@ step 4 is done; re-run it afterwards.
 ```powershell
 cd D:\sites\diceus
 ./infra/setup-azure.ps1 -SubscriptionId <subscription-guid> -ResourceGroup rg-diceus-claims `
-  -NamePrefix diceus-claims -GitHubRepo <owner>/diceus-claims
+  -NamePrefix diceus-claims -GitHubRepo MykhailoKrykunenko/diceus_be
 ```
 
 It deploys `infra/main.bicep`, creates the GitHub Actions identity (OIDC) and sets the back-end repository
@@ -51,17 +48,17 @@ $swa   = az staticwebapp list -g rg-diceus-claims --query "[0].name" -o tsv
 $token = az staticwebapp secrets list --name $swa --query properties.apiKey -o tsv
 $api   = "https://" + (az webapp list -g rg-diceus-claims --query "[0].defaultHostName" -o tsv)
 
-gh secret   set AZURE_STATIC_WEB_APPS_API_TOKEN --repo <owner>/diceus-claims-web --body $token
-gh variable set API_BASE_URL                    --repo <owner>/diceus-claims-web --body $api
+gh secret   set AZURE_STATIC_WEB_APPS_API_TOKEN --repo MykhailoKrykunenko/diceus_fe --body $token
+gh variable set API_BASE_URL                    --repo MykhailoKrykunenko/diceus_fe --body $api
 ```
 
 Without the GitHub CLI: Settings → Secrets and variables → Actions in the front-end repository.
 
 ## 5. Deploy
 
-1. **Back end:** in `diceus-claims` run _Deploy backend to Azure_ (Actions tab), or push to `main`
+1. **Back end:** in `diceus_be` run _Deploy backend to Azure_ (Actions tab), or push to `main`
    (CI runs first, then the deploy). It applies the migrations, deploys the API and checks `/health`.
-2. **Front end:** in `diceus-claims-web` run _CI and deploy front end_, or push to `main`. It runs
+2. **Front end:** in `diceus_fe` run _CI and deploy front end_, or push to `main`. It runs
    `npm run check`, builds, writes `config.json` with `API_BASE_URL`, uploads to the Static Web App and
    checks the API's `/health`.
 
