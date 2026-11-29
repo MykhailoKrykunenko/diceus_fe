@@ -1,7 +1,20 @@
 # Claims Module — web client
 
 Angular front end for the DICEUS claims module (FNOL intake, claim lifecycle, reserves with authority
-approval, documents, audit log). The API lives in the sibling repository `../diceus` (.NET 9).
+approval, documents, audit log). The API lives in the sibling repository
+[diceus_be](https://github.com/MykhailoKrykunenko/diceus_be) (.NET 9), checked out locally as `../diceus`.
+
+|                                            |                                                                                              |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| Live front end                             | https://polite-field-0fe47b40f.4.azurestaticapps.net                                         |
+| Live API (Swagger)                         | https://diceus-claims-api-akwsgk.azurewebsites.net/swagger                                   |
+| Architecture (incl. front end, section 12) | [ARCHITECTURE.md](https://github.com/MykhailoKrykunenko/diceus_be/blob/main/ARCHITECTURE.md) |
+| How AI was used                            | [AI-WORKFLOW.md](https://github.com/MykhailoKrykunenko/diceus_be/blob/main/AI-WORKFLOW.md)   |
+| Deployment                                 | [DEPLOY.md](DEPLOY.md)                                                                       |
+
+Test users (mock sign-in, no passwords; pick one in the top-right menu): `alice.handler`, `ben.handler` (Handler),
+`carol.supervisor` (Supervisor), `david.manager` (Manager). The API is on the Azure Free tier and may take
+10–20 seconds to wake up on the first request.
 
 ## Stack
 
